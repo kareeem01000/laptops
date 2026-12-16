@@ -74,9 +74,10 @@ const NOTE_ACTUAL = "صورة الجهاز نفسه، والجهاز بيتأك�
 const NOTE_PLATE = "الصورة قريباً · والجهاز نفسه بيتأكد قبل الشحن";
 
 const PLATE_ART = `<svg class="plate-art" viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="7.5" width="52" height="34" rx="2.6"/><path d="M18 41.5 11 51h66l-7-9.5"/></svg>`;
+const PLATE_ART_DESKTOP = `<svg class="plate-art" viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="64" height="38" rx="2.6"/><path d="M44 44v9"/><path d="M32 53h24"/></svg>`;
 
 const plate = (m) => `<div class="plate">
-      ${PLATE_ART}
+      ${m.form === "desktop" ? PLATE_ART_DESKTOP : PLATE_ART}
       <span class="plate-brand">${esc(m.brand)}</span>
     </div>`;
 

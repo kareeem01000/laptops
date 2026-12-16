@@ -166,8 +166,10 @@
         "حالة الجهاز من كلام المورد."
       ],
       "uncertain": [],
-      "images": [],
-      "image_kind": null
+      "images": [
+        "assets/img/hp-zbook-17-g3.png"
+      ],
+      "image_kind": "illustrative"
     },
     {
       "id": "dell-precision-7720-i7-7th",
@@ -243,8 +245,10 @@
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
       "uncertain": [],
-      "images": [],
-      "image_kind": null
+      "images": [
+        "assets/img/dell-precision-7720-m1200.png"
+      ],
+      "image_kind": "illustrative"
     },
     {
       "id": "dell-precision-i7-6th-amd",
@@ -363,8 +367,10 @@
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
       "uncertain": [],
-      "images": [],
-      "image_kind": null
+      "images": [
+        "assets/img/dell-precision-7740.png"
+      ],
+      "image_kind": "illustrative"
     },
     {
       "id": "dell-precision-7760",

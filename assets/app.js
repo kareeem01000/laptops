@@ -23,6 +23,7 @@
   var SVG_CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h2.2l2.3 10.2h10.1l2-7.1H6.1"/><circle cx="9.4" cy="19" r="1.5"/><circle cx="17.6" cy="19" r="1.5"/></svg>';
   var SVG_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.8h15"/><path d="M9.4 6.8V4.6h5.2v2.2"/><path d="M6.6 6.8 7.5 20h9l.9-13.2"/><path d="M10.4 10.4v6M13.6 10.4v6"/></svg>';
   var SVG_LAPTOP = '<svg viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="7.5" width="52" height="34" rx="2.6"/><path d="M18 41.5 11 51h66l-7-9.5"/></svg>';
+  var SVG_DESKTOP = '<svg viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="64" height="38" rx="2.6"/><path d="M44 44v9"/><path d="M32 53h24"/></svg>';
 
   /* ============================================================
      cart store
@@ -277,7 +278,7 @@
     if (m.thumb) {
       return '<img src="' + b + esc(m.thumb) + '" alt="' + esc(m.title) + '" loading="lazy">';
     }
-    return '<span class="th-plate">' + SVG_LAPTOP + '<i>' + esc(m.brand) + '</i></span>';
+    return '<span class="th-plate">' + (m.form === 'desktop' ? SVG_DESKTOP : SVG_LAPTOP) + '<i>' + esc(m.brand) + '</i></span>';
   }
 
   function renderCart() {
