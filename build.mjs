@@ -44,18 +44,26 @@ const arDate = (iso) => {
 const url = (m) => `${m.form}/${m.id}/`;
 const fullName = (m) => (m.title.includes(m.brand) ? m.title : `${m.brand} ${m.title}`);
 const short = (s, n = 20) => (String(s).length > n ? String(s).slice(0, n - 1).trim() + "…" : String(s));
+/* two units can carry the same model name; each is its own machine in stock */
+const sameTitle = (m) => machines.filter((x) => x.title === m.title && x.id !== m.id);
 const waHref = (m) =>
   `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
     `أهلاً، عايز أعرف تفاصيل ${fullName(m)}${m.variant ? " — " + m.variant : ""} — السعر ${money(m.price)} جنيه. لسه متاح؟`
   )}`;
 const waGeneral = `https://wa.me/${SITE.wa}?text=${encodeURIComponent("أهلاً، عايز أعرف الأجهزة المتاحة دلوقتي.")}`;
 
-/* placeholders: a real fact we do not have yet, marked in the markup */
-const PH = new Set();
-const ph = (key, label) => {
-  PH.add(key);
-  return `<span class="ph" data-ph="${key}"><!-- PLACEHOLDER:${key} -->${esc(label)}</span>`;
-};
+/* company facts we do not have yet: recorded for the build report, never rendered */
+const NEEDED = [
+  ["facebook", "رابط صفحة فيسبوك"],
+  ["youtube", "رابط قناة يوتيوب"],
+  ["address", "العنوان"],
+  ["hours", "مواعيد العمل"],
+  ["founded", "سنة التأسيس"],
+  ["extra_services", "خدمات إضافية"],
+].filter(([k]) => !CO[k]);
+
+/* one row of a definition list; a row with no value is not rendered at all */
+const coRow = (label, value) => (value ? `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>` : "");
 
 /* ---------------- icons ---------------- */
 const I = {
@@ -87,10 +95,14 @@ const NOTE_PLATE = "الصورة قريباً · والجهاز نفسه بيت�
 const PLATE_ART = `<svg class="plate-art" viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="7.5" width="52" height="34" rx="2.6"/><path d="M18 41.5 11 51h66l-7-9.5"/></svg>`;
 const PLATE_ART_DESKTOP = `<svg class="plate-art" viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="6" width="64" height="38" rx="2.6"/><path d="M44 44v9"/><path d="M32 53h24"/></svg>`;
 
-const plate = (m) => `<div class="plate">
-      ${m.form === "desktop" ? PLATE_ART_DESKTOP : PLATE_ART}
+const plate = (m) => {
+  let h = 0;
+  for (const ch of m.id) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return `<div class="plate" style="--pl-a:${100 + (h % 80)}deg">
+      <span class="plate-pattern" aria-hidden="true"></span>
       <span class="plate-brand">${esc(m.brand)}</span>
     </div>`;
+};
 
 const mediaTile = (m, opts = {}) => {
   const rel = opts.rel || "";
@@ -113,7 +125,7 @@ const condLine = (m) => {
   const bits = [];
   if (m.uncertain && m.uncertain.includes("model")) bits.push("الموديل بيتأكد عند الطلب");
   if (m.condition) bits.push(m.condition);
-  return bits.join(" · ") || "الحالة تُوصَف عند الطلب";
+  return bits.join(" · ") || "مستعمل مستورد · بنبعتلك صورته ووصف حالته على واتساب قبل الشحن";
 };
 
 /* ---------------- card ---------------- */
@@ -122,8 +134,11 @@ const cardChips = (m) => {
   const cpu = pick("المعالج").split("—")[0].trim().replace(/^Core\s+/i, "").trim();
   const ram = pick("الرامات").replace(/\s*DDR\d.*$/i, "").trim();
   const disk = pick("التخزين").replace(/\s*(NVMe\s*)?(M\.2\s*)?SSD$/i, "").trim();
-  const gpu = pick("كرت الشاشة").split("—")[0].trim().replace(/^NVIDIA\s+/i, "");
+  const gpu = pick("كرت الشاشة").split("—").pop().trim();
   const out = [cpu, ram, disk].filter(Boolean);
+  /* machines sold under the same model name must show what separates them */
+  const shared = machines.filter((x) => x.title === m.title).length > 1;
+  if (shared && gpu) return out.concat(`كرت ${gpu}`).slice(0, 4);
   if (out.length < 3 && gpu) out.push(gpu);
   return out.slice(0, 3);
 };
@@ -131,7 +146,7 @@ const cardChips = (m) => {
 const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}" data-price="${m.price}" data-form="${m.form}"
   data-q="${esc([m.brand, m.title, m.variant || "", m.condition || "", m.form === "laptop" ? "لابتوب laptop" : "كمبيوتر مكتبي desktop", ...m.specs.map((s) => s.value)].join(" ").toLowerCase())}">
   <a class="card-link" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">
-    <div class="card-media">${mediaTile(m, { rel })}</div>
+    <div class="card-media">${sameTitle(m).length ? `<span class="unit-badge">وحدة مستقلة</span>` : ""}${mediaTile(m, { rel })}</div>
   </a>
   <div class="card-body">
     <a class="card-head" href="${rel}${url(m)}">
@@ -168,12 +183,14 @@ const shortLabel = (m) => {
 const brands = [...new Set(machines.map((m) => m.brand))].sort();
 const brandCount = (b) => machines.filter((m) => m.brand === b).length;
 const bands = [
-  { id: "b1", label: "أقل من 10,000", test: (p) => p < 10000 },
-  { id: "b2", label: "10 – 20 ألف", test: (p) => p >= 10000 && p < 20000 },
-  { id: "b3", label: "20 – 30 ألف", test: (p) => p >= 20000 && p < 30000 },
-  { id: "b4", label: "30 ألف وأكثر", test: (p) => p >= 30000 },
+  { id: "b1", label: "أقل من 10 آلاف جنيه", test: (p) => p < 10000 },
+  { id: "b2", label: "من 10 لـ 20 ألف جنيه", test: (p) => p >= 10000 && p < 20000 },
+  { id: "b3", label: "من 20 لـ 30 ألف جنيه", test: (p) => p >= 20000 && p < 30000 },
+  { id: "b4", label: "أكثر من 30 ألف جنيه", test: (p) => p >= 30000 },
 ];
 const bandCount = (b) => machines.filter((m) => b.test(m.price)).length;
+/* Arabic count wording: one device, two devices, then the plural */
+const arCount = (n) => (n === 1 ? "جهاز واحد" : n === 2 ? "جهازين" : `${arNum(n)} أجهزة`);
 
 /* ---------------- chrome ---------------- */
 const NAV = [
@@ -241,8 +258,8 @@ const footer = (rel = "") => `<footer class="ftr">
       <span class="brand-txt"><b>${SITE.nameAr}</b><i>${SITE.nameLatin}</i></span>
       <p>${esc(SITE.description)}</p>
       <div class="ftr-social">
-        ${CO.facebook ? `<a href="${esc(CO.facebook)}" aria-label="فيسبوك">${I.fb}</a>` : `<span class="ftr-soc-ph" aria-label="فيسبوك — يُضاف">${I.fb}</span>`}
-        ${CO.youtube ? `<a href="${esc(CO.youtube)}" aria-label="يوتيوب">${I.yt}</a>` : `<span class="ftr-soc-ph" aria-label="يوتيوب — يُضاف">${I.yt}</span>`}
+        ${CO.facebook ? `<a href="${esc(CO.facebook)}" aria-label="فيسبوك">${I.fb}</a>` : ""}
+        ${CO.youtube ? `<a href="${esc(CO.youtube)}" aria-label="يوتيوب">${I.yt}</a>` : ""}
         <a href="${waGeneral}" aria-label="واتساب">${I.wa}</a>
       </div>
     </div>
@@ -264,8 +281,7 @@ const footer = (rel = "") => `<footer class="ftr">
       <b>تواصل</b>
       <a href="tel:${SITE.tel}" dir="ltr">${SITE.phoneDisplay}</a>
       <a href="${waGeneral}">واتساب</a>
-      <span>${CO.address ? esc(CO.address) : ph("address", "العنوان — يُضاف")}</span>
-      <span>${CO.hours ? esc(CO.hours) : ph("hours", "مواعيد العمل — تُضاف")}</span>
+      <span>توصيل لكل المحافظات · الطلب والشحن على واتساب</span>
     </div>
   </div>
   <div class="wrap ftr-bot">
@@ -358,7 +374,7 @@ const homePage = () => layout({
           <a class="btn btn-primary" href="${url(featured)}">شوف الجهاز ${I.arrow}</a>
           <a class="btn btn-ghost" href="products/index.html">كل الأجهزة</a>
         </div>
-        <p class="hero-price"><b>${money(featured.price)}</b> ج.م · الدفع عند الاستلام</p>
+        <p class="hero-price"><b>${money(featured.price)}</b> ج.م · سعر الجهاز · الدفع عند الاستلام</p>
       </div>
       <div class="hero-media">${mediaTile(featured, { eager: true, big: true })}</div>
     </div>
@@ -379,15 +395,15 @@ const homePage = () => layout({
         <div class="cats-forms">
           <a class="cat cat-form" href="products/index.html?form=laptop">
             <span class="cat-ic">${I.laptop}</span>
-            <span class="cat-txt"><b>لابتوبات</b><i>${arNum(laptops.length)} أجهزة</i></span>
+            <span class="cat-txt"><b>لابتوبات</b><i>${arCount(laptops.length)}</i></span>
           </a>
           <a class="cat cat-form" href="products/index.html?form=desktop">
             <span class="cat-ic">${I.desktop}</span>
-            <span class="cat-txt"><b>كمبيوتر مكتبي</b><i>${arNum(desktops.length)} أجهزة</i></span>
+            <span class="cat-txt"><b>كمبيوتر مكتبي</b><i>${arCount(desktops.length)}</i></span>
           </a>
         </div>
         <div class="cats-bands">
-          ${bands.map((b) => `<a class="cat cat-band" href="products/index.html?band=${b.id}"><b>${b.label}</b><i>${arNum(bandCount(b))} أجهزة</i></a>`).join("")}
+          ${bands.map((b) => `<a class="cat cat-band" href="products/index.html?band=${b.id}"><b>${b.label}</b><i>${arCount(bandCount(b))}</i></a>`).join("")}
         </div>
       </div>
     </div>
@@ -464,11 +480,11 @@ const aboutPage = () => layout({
   rel: "../",
   base: "../",
   active: "about",
-  body: `${pageHero("عن الشركة", "إحنا مين", "بنبيع أجهزة مستوردة مستعملة، وكل حاجة عن الجهاز مكتوبة قبل ما تشتري.", "")}
+  body: `${pageHero("عن الشركة", "من نحن", "نبيع أجهزة مستوردة مستعملة، وكل ما يخص الجهاز مكتوب قبل الشراء.", "")}
   <section class="sec">
     <div class="wrap about-page">
       <div class="about-copy">
-        <h2>بنبيع أجهزة ووركستيشن ولابتوبات مستوردة</h2>
+        <h2>نبيع أجهزة ووركستيشن ولابتوبات مستوردة</h2>
         <p>${esc(SITE.nameAr)} بيبيع ووركستيشن ولابتوبات وأجهزة مكتبية مستوردة مستعملة، ماركات ${brands.join(" و ")}. الأجهزة بتوصل من برّه، وبنعرضها بمواصفاتها زي ما هي — من غير ما نزوّد كلمة عشان تبيع.</p>
         <p>كل جهاز ليه صفحة فيها المعالج والرامات والتخزين وكارت الشاشة والشاشة، والسعر النهائي ظاهر. لو موديل الجهاز أو كارت الشاشة مش متأكدين منه، بنكتب ده صريح في الصفحة وبنأكده قبل الشحن.</p>
         <p>البيع بالدفع عند الاستلام وشحن لكل المحافظات. مفيش دفع أونلاين على الموقع، وبنأكد الطلب والسعر والشحن على واتساب قبل ما يتشحن.</p>
@@ -476,15 +492,15 @@ const aboutPage = () => layout({
       </div>
       <aside class="about-side">
         <div class="info-card">
-          <b>الماركات اللي بنتعامل فيها</b>
+          <b>الماركات اللي بنشتغل بيها</b>
           <ul class="brand-row">${brands.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
         </div>
         <div class="info-card">
           <b>بيانات الشركة</b>
           <dl class="info-dl">
             <div><dt>الاسم</dt><dd>${esc(SITE.nameAr)} · ${esc(SITE.nameLatin)}</dd></div>
-            <div><dt>سنة التأسيس</dt><dd>${CO.founded ? esc(CO.founded) : ph("founded", "تُضاف")}</dd></div>
-            <div><dt>العنوان</dt><dd>${CO.address ? esc(CO.address) : ph("address", "يُضاف")}</dd></div>
+            ${coRow("سنة التأسيس", CO.founded)}
+            ${coRow("العنوان", CO.address)}
             <div><dt>الموبايل</dt><dd dir="ltr">${SITE.phoneDisplay}</dd></div>
           </dl>
         </div>
@@ -495,7 +511,7 @@ const aboutPage = () => layout({
   <section class="sec sec-tint">
     <div class="wrap">
       <div class="sec-head">
-        <h2>إزاي بنوصف كل جهاز</h2>
+        <h2>كيف نصف كل جهاز</h2>
         <p>تلات قواعد بنمشي عليها في كل صفحة جهاز على الموقع.</p>
       </div>
       <div class="reasons-grid">
@@ -519,7 +535,7 @@ const servicesPage = () => layout({
   rel: "../",
   base: "../",
   active: "services",
-  body: `${pageHero("الخدمات", "إيه اللي بنقدمه", "كل خدمة مكتوبة هنا هي حاجة بنعملها فعلاً، ومفيش وعود زيادة.", "")}
+  body: `${pageHero("الخدمات", "ما نقدمه", "كل خدمة مكتوبة هنا هي حاجة بنعملها فعلاً، ومفيش وعود زيادة.", "")}
   <section class="sec">
     <div class="wrap">
       <div class="svc-grid">
@@ -529,11 +545,6 @@ const servicesPage = () => layout({
         <article class="svc"><span class="svc-ic">${I.wa}</span><h3>دعم على واتساب</h3><p>أي سؤال عن جهاز — المواصفات، الحالة، الشحن — بتكلمنا عليه على واتساب على ${SITE.phoneDisplay}.</p></article>
         <article class="svc"><span class="svc-ic">${I.box}</span><h3>كميات محدودة</h3><p>الأجهزة مستوردة، ومن كل موديل قطعة أو اتنين. عشان كده الكمية في السلة محدودة باتنين للجهاز الواحد.</p></article>
         <article class="svc svc-warn"><span class="svc-ic">${I.doc}</span><h3>مفيش ضمان مكتوب</h3><p>الأجهزة مستعملة ومستوردة، ومفيش عليها ضمان مكتوب. بنقولها صريحة قبل الشراء عشان مفيش مفاجآت بعدين.</p></article>
-        ${
-          CO.extra_services
-            ? ""
-            : `<article class="svc svc-ph"><span class="svc-ic">${I.doc}</span><h3>خدمات إضافية</h3><p>${ph("extra_services", "استبدال / توريد شركات / أي خدمة تانية — تُضاف بعد التأكيد")}</p></article>`
-        }
       </div>
     </div>
   </section>
@@ -541,7 +552,7 @@ const servicesPage = () => layout({
   <section class="sec sec-tint">
     <div class="wrap">
       <div class="sec-head">
-        <h2>إزاي تطلب</h2>
+        <h2>كيف تطلب</h2>
         <p>أربع خطوات من غير تعقيد.</p>
       </div>
       <ol class="steps">
@@ -582,16 +593,8 @@ const contactPage = () => layout({
           <span>لو تحب تكلمنا مباشرة</span>
           <em dir="ltr">${SITE.phoneDisplay}</em>
         </a>
-        ${
-          CO.facebook
-            ? `<a class="ccard" href="${esc(CO.facebook)}"><span class="ccard-ic">${I.fb}</span><b>فيسبوك</b><span>صفحتنا على فيسبوك</span><em>افتح الصفحة</em></a>`
-            : `<div class="ccard ccard-ph"><span class="ccard-ic">${I.fb}</span><b>فيسبوك</b><span>صفحتنا على فيسبوك</span><em>${ph("facebook", "رابط الصفحة — يُضاف")}</em></div>`
-        }
-        ${
-          CO.youtube
-            ? `<a class="ccard" href="${esc(CO.youtube)}"><span class="ccard-ic">${I.yt}</span><b>يوتيوب</b><span>فيديوهات الأجهزة</span><em>افتح القناة</em></a>`
-            : `<div class="ccard ccard-ph"><span class="ccard-ic">${I.yt}</span><b>يوتيوب</b><span>فيديوهات الأجهزة</span><em>${ph("youtube", "رابط القناة — يُضاف")}</em></div>`
-        }
+        ${CO.facebook ? `<a class="ccard" href="${esc(CO.facebook)}"><span class="ccard-ic">${I.fb}</span><b>فيسبوك</b><span>صفحتنا على فيسبوك</span><em>افتح الصفحة</em></a>` : ""}
+        ${CO.youtube ? `<a class="ccard" href="${esc(CO.youtube)}"><span class="ccard-ic">${I.yt}</span><b>يوتيوب</b><span>فيديوهات الأجهزة</span><em>افتح القناة</em></a>` : ""}
       </div>
 
       <aside class="contact-side">
@@ -600,9 +603,8 @@ const contactPage = () => layout({
           <dl class="info-dl">
             <div><dt>${I.phone} الموبايل</dt><dd dir="ltr"><a href="tel:${SITE.tel}">${SITE.phoneDisplay}</a></dd></div>
             <div><dt>${I.wa} واتساب</dt><dd>نفس رقم الموبايل</dd></div>
-            <div><dt>${I.pin} العنوان</dt><dd>${CO.address ? esc(CO.address) : ph("address", "يُضاف")}</dd></div>
-            <div><dt>${I.clock} مواعيد العمل</dt><dd>${CO.hours ? esc(CO.hours) : ph("hours", "تُضاف")}</dd></div>
-            <div><dt>${I.truck} الشحن</dt><dd>لكل محافظات مصر · الدفع عند الاستلام</dd></div>
+            ${coRow(`${I.clock} الرد`, "بنرد على واتساب في أي وقت")}
+            <div><dt>${I.truck} الشحن</dt><dd>توصيل لكل محافظات مصر، والطلب والشحن بيتفقوا على واتساب</dd></div>
           </dl>
         </div>
       </aside>
@@ -653,6 +655,11 @@ const detailPage = (m) => {
         <p class="pdp-brand">${esc(m.brand)}</p>
         <h1>${esc(m.title)}</h1>
         ${m.variant ? `<p class="pdp-var">${bidi(m.variant)}</p>` : ""}
+        ${
+          sameTitle(m).length
+            ? `<p class="pdp-unit">من ${arNum(sameTitle(m).length + 1)} وحدات متاحة بنفس الموديل، كل وحدة بمواصفاتها المكتوبة. عايز تقارن؟ ابعتلنا على واتساب وبنبعتلك المواصفات الكاملة للوحدة اللي تختارها.</p>`
+            : ""
+        }
         <p class="pdp-cond">${esc(condLine(m))}</p>
         <div class="pdp-price">
           <span class="pdp-price-v">${money(m.price)}<i>ج.م</i></span>
@@ -677,7 +684,7 @@ const detailPage = (m) => {
         <tbody>
           ${m.specs.map((s) => `<tr><th scope="row">${esc(s.label)}</th><td>${bidi(s.value)}</td></tr>`).join("")}
           <tr><th scope="row">النوع</th><td>${m.form === "laptop" ? "لابتوب" : "كمبيوتر مكتبي"}</td></tr>
-          <tr><th scope="row">الحالة</th><td>${esc(m.condition || "تُوصَف عند الطلب")}</td></tr>
+          <tr><th scope="row">الحالة</th><td>${esc(m.condition || "مستعمل مستورد · تُوصَف حالته على واتساب قبل الشحن")}</td></tr>
         </tbody>
       </table>
       <div class="notes">
@@ -867,4 +874,4 @@ const catalogue = {
 writeFileSync(join(ROOT, "assets", "data.js"), `/* generated by build.mjs — do not edit */\nwindow.LI = ${JSON.stringify(catalogue)};\n`);
 
 console.log(`built: home + products + about + services + contact + cart + checkout + ${machines.length} product pages`);
-if (PH.size) console.log(`placeholders used: ${[...PH].join(", ")}`);
+console.log(NEEDED.length ? `missing company facts: ${NEEDED.map(([k]) => k).join(", ")}` : "company facts: none missing");
