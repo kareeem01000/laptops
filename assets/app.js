@@ -1,4 +1,4 @@
-/* Laptop Import — storefront: filters, cart, checkout */
+/* LabZone — storefront: filters, cart, checkout */
 (function () {
   "use strict";
 
@@ -455,7 +455,7 @@
     function orderText(data) {
       var lines = readCart();
       var out = [];
-      out.push("طلب جديد — " + (LI.site.nameAr || "لابتوب إمبورت"));
+      out.push("طلب جديد — " + (LI.site.nameAr || "لاب زوون"));
       out.push("");
       lines.forEach(function (l, i) {
         var m = byId[l.id];
