@@ -63,26 +63,30 @@ const I = {
   doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5H6Z"/><path d="M13.5 3.5V9H19"/><path d="M9 13h6M9 16.5h4"/></svg>`,
 };
 
-/* ---------------- media: real photo, or a quiet plate that stands in for one ---------------- */
-const MEDIA_NOTE = "الصور للطراز، والجهاز نفسه بيتأكد قبل الشحن.";
+/* ---------------- media: real photo, a frame of the unit, or a plate ---------------- */
+const NOTE_ILLUS = "الصور للطراز، والجهاز نفسه بيتأكد قبل الشحن.";
+const NOTE_ACTUAL = "صورة الجهاز نفسه، والجهاز بيتأكد قبل الشحن.";
+const NOTE_PLATE = "الصورة قريباً · والجهاز نفسه بيتأكد قبل الشحن";
 
-const PLATE_ART = `<svg class="plate-art" viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="7.5" width="52" height="34" rx="2.6"/><path d="M18 41.5 11 51h66l-7-9.5"/></svg>`;
+const PLATE_ART = `<svg class="plate-art" viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="7.5" width="52" height="34" rx="2.6"/><path d="M18 41.5 11 51h66l-7-9.5"/></svg>`;
 
 const plate = (m) => `<div class="plate">
       ${PLATE_ART}
       <span class="plate-brand">${esc(m.brand)}</span>
-      <span class="plate-note">الصورة قريباً</span>
     </div>`;
 
 const mediaTile = (m, opts = {}) => {
   const rel = opts.rel || "";
+  const big = opts.big ? " tile-big" : "";
   if (m.images && m.images.length) {
-    return `<div class="tile${opts.big ? " tile-big" : ""}">
+    const kind = m.image_kind === "actual" ? "actual" : "illustrative";
+    return `<div class="tile tile-photo${big} is-${kind}">
         <img src="${rel}${esc(m.images[0])}" alt="${esc(opts.alt || fullName(m))}" loading="eager">
       </div>
-      <p class="media-note">${MEDIA_NOTE}</p>`;
+      <p class="media-note">${kind === "actual" ? NOTE_ACTUAL : NOTE_ILLUS}</p>`;
   }
-  return `<div class="tile tile-plate${opts.big ? " tile-big" : ""}">${plate(m)}</div>`;
+  return `<div class="tile tile-plate${big}">${plate(m)}</div>
+      <p class="media-note">${NOTE_PLATE}</p>`;
 };
 
 const condLine = (m) => {
