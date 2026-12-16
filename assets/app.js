@@ -244,11 +244,18 @@
   }
 
   if (catalogue) {
-    var param = new URLSearchParams(location.search).get("q");
-    if (param && q) {
-      q.value = param;
-      state.text = param.trim().toLowerCase();
-    }
+    var params = new URLSearchParams(location.search);
+    var qp = params.get("q");
+    if (qp && q) { q.value = qp; state.text = qp.trim().toLowerCase(); }
+    ["form", "brand", "band"].forEach(function (k) {
+      var v = params.get(k);
+      if (v) state[k] = v;
+      var set = document.querySelector('.chipset[data-filter="' + k + '"]');
+      if (!set) return;
+      Array.prototype.forEach.call(set.querySelectorAll(".chip"), function (c) {
+        c.setAttribute("aria-pressed", (c.getAttribute("data-val") || "") === state[k] ? "true" : "false");
+      });
+    });
     apply();
   }
 
@@ -317,7 +324,7 @@
         '<a class="cline-media" href="' + b + esc(m.url) + '" tabindex="-1" aria-hidden="true">' + thumbHtml(m, b) + '</a>' +
         '<div class="cline-main">' +
           '<span class="cline-brand">' + esc(m.brand) + '</span>' +
-          '<a class="cline-title" href="' + b + esc(m.url) + '">' + esc(m.title) + '</a>' +
+          '<a class="cline-title" href="' + b + esc(m.url) + '">' + esc(m.short || m.title) + '</a>' +
           (l.qty > 1 ? '<span class="cline-unit">' + egp(m.price) + ' للجهاز</span>' : "") +
           '<div class="cline-acts">' +
             '<div class="qty" role="group" aria-label="كمية ' + esc(m.title) + '">' +
@@ -406,7 +413,7 @@
           '<ul class="sum-lines">' +
             lines.map(function (l) {
               var m = byId[l.id];
-              return '<li><span class="sl-t">' + esc(m.title) + '<i>' + arNum(l.qty) + ' × ' + egp(m.price) + '</i></span>' +
+              return '<li><span class="sl-t">' + esc(m.brand + ' ' + (m.short || m.title)) + '<i>' + arNum(l.qty) + ' × ' + egp(m.price) + '</i></span>' +
                 '<b>' + egp(m.price * l.qty) + '</b></li>';
             }).join("") +
           '</ul>' +
@@ -545,4 +552,16 @@
   renderCart();
   document.addEventListener("cart:change", function () { renderBadge(); });
   initCheckout();
+  initBuybar();
+
+  /* the fixed buy bar only appears once the page's own add-to-cart is off screen */
+  function initBuybar() {
+    var bar = document.querySelector(".buybar");
+    var cta = document.querySelector(".pdp-cta");
+    if (!bar || !cta || !("IntersectionObserver" in window)) return;
+    bar.classList.add("is-off");
+    new IntersectionObserver(function (entries) {
+      bar.classList.toggle("is-off", entries[0].isIntersecting);
+    }, { threshold: 0 }).observe(cta);
+  }
 })();

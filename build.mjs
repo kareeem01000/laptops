@@ -1,6 +1,8 @@
 /* ============================================================
-   Build: data/machines.json  ->  static site
+   Build: data/company.json + data/machines.json  ->  static site
    Usage:  node build.mjs
+   Pages: home, products, about, services, contact,
+          one page per machine, cart, checkout
    ============================================================ */
 
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
@@ -8,21 +10,21 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-
-/* ---------------- site identity (change here only) ---------------- */
-const SITE = {
-  nameAr: "لابتوب إمبورت",
-  nameLatin: "LAPTOP IMPORT",
-  phoneDisplay: "0100 088 9309",
-  tel: "+201000889309",
-  wa: "201000889309",
-  description:
-    "ووركستيشن ولابتوبات مستوردة، مواصفات كل جهاز مكتوبة بالكامل وسعره ظاهر. الدفع عند الاستلام وشحن لكل المحافظات.",
-};
+const ORIGIN = "https://kareeem01000.github.io/laptops";
 
 /* ---------------- data ---------------- */
 const data = JSON.parse(readFileSync(join(ROOT, "data/machines.json"), "utf8"));
+const CO = JSON.parse(readFileSync(join(ROOT, "data/company.json"), "utf8"));
 const machines = data.machines.slice();
+
+const SITE = {
+  nameAr: CO.nameAr,
+  nameLatin: CO.nameLatin,
+  phoneDisplay: CO.phoneDisplay,
+  tel: CO.tel,
+  wa: CO.wa,
+  description: CO.description,
+};
 
 /* ---------------- helpers ---------------- */
 const esc = (s) =>
@@ -46,11 +48,16 @@ const waHref = (m) =>
   `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
     `أهلاً، عايز أعرف تفاصيل ${fullName(m)}${m.variant ? " — " + m.variant : ""} — السعر ${money(m.price)} جنيه. لسه متاح؟`
   )}`;
-const waGeneral = `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
-  "أهلاً، عايز أعرف الأجهزة المتاحة دلوقتي."
-)}`;
+const waGeneral = `https://wa.me/${SITE.wa}?text=${encodeURIComponent("أهلاً، عايز أعرف الأجهزة المتاحة دلوقتي.")}`;
 
-/* ---------------- icons (1.5px stroke, no fill) ---------------- */
+/* placeholders: a real fact we do not have yet, marked in the markup */
+const PH = new Set();
+const ph = (key, label) => {
+  PH.add(key);
+  return `<span class="ph" data-ph="${key}"><!-- PLACEHOLDER:${key} -->${esc(label)}</span>`;
+};
+
+/* ---------------- icons ---------------- */
 const I = {
   wa: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.5c-5.24 0-9.5 4.24-9.5 9.46 0 1.67.44 3.3 1.28 4.74L2.5 21.5l4.94-1.29a9.55 9.55 0 0 0 4.6 1.17h.01c5.24 0 9.5-4.24 9.5-9.46 0-2.53-.99-4.9-2.79-6.69a9.44 9.44 0 0 0-6.72-2.73Zm0 17.33h-.01a7.9 7.9 0 0 1-4.03-1.1l-.29-.17-3 .78.8-2.92-.19-.3a7.86 7.86 0 0 1-1.21-4.2c0-4.35 3.55-7.89 7.93-7.89 2.11 0 4.1.82 5.6 2.32a7.83 7.83 0 0 1 2.32 5.58c0 4.35-3.55 7.9-7.92 7.9Zm4.35-5.91c-.24-.12-1.41-.69-1.63-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.29-.74-1.77-.19-.46-.39-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.41-.58 1.61-1.13.2-.56.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.7-1.7 1.3a11 11 0 0 0 5.4 5.4l1.3-1.7 3.7 1.5v2.2c0 1.2-1 2.2-2.2 2.2A14.5 14.5 0 0 1 4.4 5.7c0-1.2 1-2.2 2.2-2.2Z"/></svg>`,
@@ -66,9 +73,13 @@ const I = {
   desktop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4" width="18.4" height="11.4" rx="1.6"/><path d="M9 19.6h6M12 15.4v4.2"/></svg>`,
   trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.8h15"/><path d="M9.4 6.8V4.6h5.2v2.2"/><path d="M6.6 6.8 7.5 20h9l.9-13.2"/><path d="M10.4 10.4v6M13.6 10.4v6"/></svg>`,
   copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.6" y="8.6" width="11" height="11" rx="1.8"/><path d="M15.4 5.4H6.2a1.8 1.8 0 0 0-1.8 1.8v9.2"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg>`,
+  fb: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.87.24-1.46 1.5-1.46h1.6V4.35c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.4-3.9 3.98v2.2H7.7v3h2.66V21h3.14Z"/></svg>`,
+  yt: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z"/></svg>`,
 };
 
-/* ---------------- media: real photo, a frame of the unit, or a plate ---------------- */
+/* ---------------- media: photo, or an honest plate ---------------- */
 const NOTE_ILLUS = "الصور للطراز، والجهاز نفسه بيتأكد قبل الشحن.";
 const NOTE_ACTUAL = "صورة الجهاز نفسه، والجهاز بيتأكد قبل الشحن.";
 const NOTE_PLATE = "الصورة قريباً · والجهاز نفسه بيتأكد قبل الشحن";
@@ -95,6 +106,9 @@ const mediaTile = (m, opts = {}) => {
       <p class="media-note">${NOTE_PLATE}</p>`;
 };
 
+/* wrap Latin runs so mixed Arabic/Latin values keep their logical order in RTL */
+const bidi = (v) => esc(String(v)).replace(/([A-Za-z][A-Za-z0-9.+\/]*(?:\s+[A-Za-z0-9][A-Za-z0-9.+\/]*)*)/g, "<bdi>$1</bdi>");
+
 const condLine = (m) => {
   const bits = [];
   if (m.uncertain && m.uncertain.includes("model")) bits.push("الموديل بيتأكد عند الطلب");
@@ -102,10 +116,10 @@ const condLine = (m) => {
   return bits.join(" · ") || "الحالة تُوصَف عند الطلب";
 };
 
-/* ---------------- chips for a card ---------------- */
+/* ---------------- card ---------------- */
 const cardChips = (m) => {
   const pick = (label) => ((m.specs.find((s) => s.label === label) || {}).value || "");
-  const cpu = pick("المعالج").split("—")[0].trim().replace(/^Core\s+/i, "").replace(/\s+HQ$/i, "").trim();
+  const cpu = pick("المعالج").split("—")[0].trim().replace(/^Core\s+/i, "").trim();
   const ram = pick("الرامات").replace(/\s*DDR\d.*$/i, "").trim();
   const disk = pick("التخزين").replace(/\s*(NVMe\s*)?(M\.2\s*)?SSD$/i, "").trim();
   const gpu = pick("كرت الشاشة").split("—")[0].trim().replace(/^NVIDIA\s+/i, "");
@@ -114,9 +128,8 @@ const cardChips = (m) => {
   return out.slice(0, 3);
 };
 
-/* ---------------- card ---------------- */
 const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}" data-price="${m.price}" data-form="${m.form}"
-  data-q="${esc([m.brand, m.title, m.condition || "", m.form === "laptop" ? "لابتوب laptop" : "كمبيوتر مكتبي desktop", ...m.specs.map((s) => s.value)].join(" ").toLowerCase())}">
+  data-q="${esc([m.brand, m.title, m.variant || "", m.condition || "", m.form === "laptop" ? "لابتوب laptop" : "كمبيوتر مكتبي desktop", ...m.specs.map((s) => s.value)].join(" ").toLowerCase())}">
   <a class="card-link" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">
     <div class="card-media">${mediaTile(m, { rel })}</div>
   </a>
@@ -135,15 +148,68 @@ const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}
   </div>
 </article>`;
 
-/* ---------------- shared chrome ---------------- */
+/* ---------------- ordering of the catalogue ---------------- */
+const byNewest = (a, b) => (b.added || "").localeCompare(a.added || "") || b.price - a.price;
+const sorted = machines.slice().sort(byNewest);
+const laptops = machines.filter((m) => m.form === "laptop").sort(byNewest);
+const desktops = machines.filter((m) => m.form === "desktop").sort(byNewest);
+const withImg = sorted.filter((m) => m.images && m.images.length);
+const featured = withImg.find((m) => m.form === "laptop") || withImg[0] || sorted[0];
+const showcase = machines
+  .filter((m) => m.images && m.images.length)
+  .slice()
+  .sort((a, b) => b.price - a.price)
+  .slice(0, 4);
+const shortLabel = (m) => {
+  const g = m.variant && m.variant.match(/(NVIDIA|AMD)\s+(\d+)/);
+  return g ? `${m.title} · ${g[1]} ${g[2]}G` : m.title;
+};
+
+const brands = [...new Set(machines.map((m) => m.brand))].sort();
+const brandCount = (b) => machines.filter((m) => m.brand === b).length;
+const bands = [
+  { id: "b1", label: "أقل من 10,000", test: (p) => p < 10000 },
+  { id: "b2", label: "10 – 20 ألف", test: (p) => p >= 10000 && p < 20000 },
+  { id: "b3", label: "20 – 30 ألف", test: (p) => p >= 20000 && p < 30000 },
+  { id: "b4", label: "30 ألف وأكثر", test: (p) => p >= 30000 },
+];
+const bandCount = (b) => machines.filter((m) => b.test(m.price)).length;
+
+/* ---------------- chrome ---------------- */
 const NAV = [
-  { href: "index.html#catalogue", label: "لابتوبات", form: "laptop" },
-  { href: "index.html#catalogue", label: "كمبيوتر مكتبي", form: "desktop" },
-  { href: "index.html#about", label: "عننا" },
-  { href: "index.html#contact", label: "تواصل" },
+  { href: "index.html", key: "home", label: "الرئيسية" },
+  { href: "products/index.html", key: "products", label: "المنتجات" },
+  { href: "about/index.html", key: "about", label: "عن الشركة" },
+  { href: "services/index.html", key: "services", label: "الخدمات" },
+  { href: "contact/index.html", key: "contact", label: "تواصل" },
 ];
 
-const header = (rel = "", active = "") => `<div class="util">
+const head = ({ title, desc, rel = "", canonical, ogType = "website", bodyClass = "", base = "", noindex = false }) => `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${ORIGIN}/assets/img/og.png">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+${noindex ? '<meta name="robots" content="noindex,follow">' : ""}
+<link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${rel}assets/img/apple-touch-icon.png">
+<link rel="preload" href="${rel}assets/fonts/sans-arabic-00b30da7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${rel}assets/fonts.css">
+<link rel="stylesheet" href="${rel}assets/styles.css">
+</head>
+<body class="${bodyClass}" data-base="${base}">
+<a class="skip" href="#main">تخطي إلى المحتوى</a>`;
+
+const header = (rel = "", active = "", searchAction = null) => `<div class="util">
   <div class="wrap util-in">
     <p>الدفع عند الاستلام · شحن لكل المحافظات</p>
     <a href="tel:${SITE.tel}" dir="ltr">${SITE.phoneDisplay}</a>
@@ -155,7 +221,10 @@ const header = (rel = "", active = "") => `<div class="util">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><rect x="8.6" y="8.6" width="14.8" height="10.6" rx="1.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M6.4 24.2h19.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
       <span class="brand-txt"><b>${SITE.nameAr}</b><i>${SITE.nameLatin}</i></span>
     </a>
-    <form class="hsearch" role="search" action="${rel}index.html" method="get">
+    <nav class="hnav" aria-label="أقسام الموقع">
+      ${NAV.map((n) => `<a href="${rel}${n.href}"${n.key === active ? ' class="on" aria-current="page"' : ""}>${n.label}</a>`).join("")}
+    </nav>
+    <form class="hsearch" role="search" action="${searchAction ?? rel + "products/index.html"}" method="get">
       <label class="sr" for="q">ابحث في الأجهزة</label>
       <input id="q" type="search" name="q" placeholder="ابحث بالماركة أو الموديل أو المعالج" autocomplete="off">
       <button type="submit" aria-label="بحث">${I.search}</button>
@@ -164,12 +233,65 @@ const header = (rel = "", active = "") => `<div class="util">
     <a class="hdr-cart" href="${rel}cart/" data-cart-link aria-label="سلة المشتريات">${I.cart}<span class="cart-badge" data-cart-count hidden>0</span></a>
     <a class="hdr-tel" href="tel:${SITE.tel}" aria-label="اتصال ${SITE.phoneDisplay}">${I.phone}</a>
   </div>
-</header>
-<nav class="hdr-nav" aria-label="أقسام">
-  <div class="wrap hdr-nav-in">
-    ${NAV.map((n) => `<a href="${rel}${n.href}"${n.label === active ? ' class="on"' : ""}>${n.label}</a>`).join("")}
+</header>`;
+
+const footer = (rel = "") => `<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-brand">
+      <span class="brand-txt"><b>${SITE.nameAr}</b><i>${SITE.nameLatin}</i></span>
+      <p>${esc(SITE.description)}</p>
+      <div class="ftr-social">
+        ${CO.facebook ? `<a href="${esc(CO.facebook)}" aria-label="فيسبوك">${I.fb}</a>` : `<span class="ftr-soc-ph" aria-label="فيسبوك — يُضاف">${I.fb}</span>`}
+        ${CO.youtube ? `<a href="${esc(CO.youtube)}" aria-label="يوتيوب">${I.yt}</a>` : `<span class="ftr-soc-ph" aria-label="يوتيوب — يُضاف">${I.yt}</span>`}
+        <a href="${waGeneral}" aria-label="واتساب">${I.wa}</a>
+      </div>
+    </div>
+    <nav class="ftr-col" aria-label="الموقع">
+      <b>الموقع</b>
+      <a href="${rel}index.html">الرئيسية</a>
+      <a href="${rel}products/index.html">كل الأجهزة</a>
+      <a href="${rel}about/index.html">عن الشركة</a>
+      <a href="${rel}services/index.html">الخدمات</a>
+      <a href="${rel}contact/index.html">تواصل</a>
+    </nav>
+    <nav class="ftr-col" aria-label="المنتجات">
+      <b>المنتجات</b>
+      <a href="${rel}products/index.html?form=laptop">لابتوبات</a>
+      <a href="${rel}products/index.html?form=desktop">كمبيوتر مكتبي</a>
+      ${brands.map((b) => `<a href="${rel}products/index.html?brand=${encodeURIComponent(b)}">${esc(b)}</a>`).join("")}
+    </nav>
+    <div class="ftr-col">
+      <b>تواصل</b>
+      <a href="tel:${SITE.tel}" dir="ltr">${SITE.phoneDisplay}</a>
+      <a href="${waGeneral}">واتساب</a>
+      <span>${CO.address ? esc(CO.address) : ph("address", "العنوان — يُضاف")}</span>
+      <span>${CO.hours ? esc(CO.hours) : ph("hours", "مواعيد العمل — تُضاف")}</span>
+    </div>
   </div>
-</nav>`;
+  <div class="wrap ftr-bot">
+    <span>© ${arNum(2026)} ${SITE.nameAr} — كل الحقوق محفوظة</span>
+    <span>الأسعار بالجنيه المصري · الدفع عند الاستلام · مفيش ضمان مكتوب على الأجهزة المستعملة</span>
+  </div>
+</footer>`;
+
+const layout = ({ body, rel = "", base = "", active = "", searchAction = null, scripts = "", ...rest }) =>
+  `${head({ ...rest, rel, base })}
+${header(rel, active, searchAction)}
+<main id="main">
+${body}
+</main>
+${footer(rel)}
+<script src="${rel}assets/data.js"></script>
+<script src="${rel}assets/app.js" defer></script>
+${scripts}
+</body>
+</html>`;
+
+/* ---------------- shared sections ---------------- */
+const secHead = (title, sub, more) => `<div class="sec-head sec-head-row">
+  <div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>
+  ${more ? `<a class="link-more" href="${more.href}">${more.label} ${I.arrow}</a>` : ""}
+</div>`;
 
 const trustStrip = () => `<section class="strip" aria-label="مزايا">
   <div class="wrap strip-in">
@@ -195,144 +317,38 @@ const reasons = () => `<section class="reasons">
   </div>
 </section>`;
 
-const aboutBlock = () => `<section class="about" id="about">
-  <div class="wrap about-in">
-    <div class="about-copy">
-      <p class="eyebrow">عننا</p>
-      <h2>أجهزة مستوردة مستعملة،<br>بمواصفات مكتوبة صح.</h2>
-      <p>إحنا بنبيع ووركستيشن ولابتوبات مستوردة مستعملة. كل جهاز بنكتب مواصفاته كاملة في صفحته — المعالج، الرامات، التخزين، كارت الشاشة، والشاشة — والسعر ظاهر من غير ما تسأل.</p>
-      <p>المواصفات مكتوبة من وصف الجهاز اللي وصانا، ومن غير مبالغة. لو موديل الجهاز أو كارت الشاشة مش متأكدين منه، بنكتب ده في صفحة الجهاز وبنتأكد منه قبل الشحن.</p>
-      <p><strong>مفيش ضمان مكتوب على الأجهزة.</strong> اللي بنعمله إنك بتشوف الجهاز بمواصفاته قبل الشراء، بتدفع عند الاستلام، ولو فيه أي استفسار بعد كده بتكلّمنا.</p>
-    </div>
-    <ul class="about-facts">
-      <li><b>${arNum(machines.length)}</b><span>جهاز متاح دلوقتي</span></li>
-      <li><b>${arNum(new Set(machines.map((m) => m.brand)).size)}</b><span>ماركات: ${[...new Set(machines.map((m) => m.brand))].join(" · ")}</span></li>
-      <li><b>${money(Math.min(...machines.map((m) => m.price)))}</b><span>أقل سعر في الكتالوج، بالجنيه</span></li>
-    </ul>
-  </div>
-</section>`;
-
-const contactBlock = () => `<section class="contact" id="contact">
-  <div class="wrap contact-in">
+const ctaBand = (title, sub) => `<section class="cta-band">
+  <div class="wrap cta-in">
     <div>
-      <h2>عايز جهاز معين؟</h2>
-      <p>قول لنا الموديل اللي عاجبك على واتساب، وبنأكدلك إنه لسه متاح وسعره قبل أي حاجة.</p>
+      <h2>${title}</h2>
+      <p>${sub}</p>
     </div>
-    <div class="contact-acts">
+    <div class="cta-acts">
       <a class="btn btn-wa" href="${waGeneral}">${I.wa} كلّمنا على واتساب</a>
       <a class="btn btn-ghost" href="tel:${SITE.tel}">${I.phone} <span dir="ltr">${SITE.phoneDisplay}</span></a>
     </div>
   </div>
 </section>`;
 
-const footer = (rel = "") => `<footer class="ftr">
-  <div class="wrap ftr-in">
-    <div class="ftr-brand">
-      <span class="brand-txt"><b>${SITE.nameAr}</b><i>${SITE.nameLatin}</i></span>
-      <p>${SITE.description}</p>
-    </div>
-    <nav class="ftr-col" aria-label="روابط">
-      <b>الموقع</b>
-      <a href="${rel}index.html">الرئيسية</a>
-      <a href="${rel}index.html#catalogue">كل الأجهزة</a>
-      <a href="${rel}index.html#about">عننا</a>
-      <a href="${rel}index.html#contact">تواصل</a>
-    </nav>
-    <div class="ftr-col">
-      <b>تواصل</b>
-      <a href="tel:${SITE.tel}" dir="ltr">${SITE.phoneDisplay}</a>
-      <a href="${waGeneral}">واتساب</a>
-      <span>القاهرة، مصر</span>
-    </div>
-  </div>
-  <div class="wrap ftr-bot">
-    <span>© ${arNum(2026)} ${SITE.nameAr}</span>
-    <span>الأسعار بالجنيه المصري · الدفع عند الاستلام</span>
-  </div>
-</footer>`;
-
-const head = ({ title, desc, rel = "", canonical, ogType = "website", bodyClass = "", base = "", noindex = false }) => `<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="${canonical}">
-<meta property="og:type" content="${ogType}">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="https://kareeem01000.github.io/laptops/assets/img/og.png">
-<meta property="og:locale" content="ar_EG">
-<meta name="twitter:card" content="summary_large_image">
-${noindex ? '<meta name="robots" content="noindex,follow">' : ""}
-<link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="${rel}assets/img/apple-touch-icon.png">
-<link rel="preload" href="${rel}assets/fonts/sans-arabic-00b30da7.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${rel}assets/fonts.css">
-<link rel="stylesheet" href="${rel}assets/styles.css">
-</head>
-<body class="${bodyClass}" data-base="${base}">
-<a class="skip" href="#main">تخطي إلى المحتوى</a>`;
-
-/* ---------------- home ---------------- */
-const byNewest = (a, b) => (b.added || "").localeCompare(a.added || "") || b.price - a.price;
-const laptops = machines.filter((m) => m.form === "laptop").sort(byNewest);
-const desktops = machines.filter((m) => m.form === "desktop").sort(byNewest);
-const featured = machines.slice().sort((a, b) => b.price - a.price)[0];
-
-const brands = [...new Set(machines.map((m) => m.brand))].sort();
-const brandCount = (b) => machines.filter((m) => m.brand === b).length;
-
-const bands = [
-  { id: "b1", label: "أقل من 10,000", test: (p) => p < 10000 },
-  { id: "b2", label: "10 – 20 ألف", test: (p) => p >= 10000 && p < 20000 },
-  { id: "b3", label: "20 – 30 ألف", test: (p) => p >= 20000 && p < 30000 },
-  { id: "b4", label: "30 ألف وأكثر", test: (p) => p >= 30000 },
-];
-
-const group = (title, note, list) => `<section class="group" data-group="${list[0]?.form || ""}">
-  <div class="group-head">
-    <h2>${title}</h2>
-    <span class="count" data-count data-n="${list.length}">${arNum(list.length)}</span><span class="count-u">أجهزة</span>
-    <span class="note">${note}</span>
-  </div>
-  <div class="grid">${list.map((m) => card(m)).join("")}</div>
-</section>`;
-
-const bandCount = (b) => machines.filter((m) => b.test(m.price)).length;
-
-/* category band: built from the real catalogue, type + colour only, no fake photos */
-const categoryBand = () => `<section class="cats" aria-label="تصفح بسرعة">
+const pageHero = (crumb, title, sub, rel = "") => `<section class="page-hero">
   <div class="wrap">
-    <div class="cats-grid">
-      <div class="cats-forms">
-        <a class="cat cat-form" href="#catalogue" data-cat-form="laptop">
-          <span class="cat-ic">${I.laptop}</span>
-          <span class="cat-txt"><b>لابتوبات</b><i>${arNum(laptops.length)} أجهزة</i></span>
-        </a>
-        <a class="cat cat-form" href="#catalogue" data-cat-form="desktop">
-          <span class="cat-ic">${I.desktop}</span>
-          <span class="cat-txt"><b>كمبيوتر مكتبي</b><i>${arNum(desktops.length)} أجهزة</i></span>
-        </a>
-      </div>
-      <div class="cats-bands">
-        ${bands
-          .map(
-            (b) => `<a class="cat cat-band" href="#catalogue" data-cat-band="${b.id}"><b>${b.label}</b><i>${arNum(
-              bandCount(b)
-            )} أجهزة</i></a>`
-          )
-          .join("")}
-      </div>
-    </div>
+    <nav class="crumbs" aria-label="مسار">
+      <a href="${rel}index.html">الرئيسية</a><span>/</span><span class="crumb-here">${esc(crumb)}</span>
+    </nav>
+    <h1>${title}</h1>
+    ${sub ? `<p class="page-sub">${sub}</p>` : ""}
   </div>
 </section>`;
 
-const homeBody = `${header()}
-<main id="main">
-  <section class="hero">
+/* ============================================================
+   HOME
+   ============================================================ */
+const homePage = () => layout({
+  title: `${SITE.nameAr} — ووركستيشن ولابتوبات مستوردة بمواصفات مكتوبة`,
+  desc: SITE.description,
+  canonical: `${ORIGIN}/`,
+  active: "home",
+  body: `<section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="eyebrow"><span>أقوى جهاز في الكتالوج</span> <span class="eb-sep">·</span> <span class="eb-model">${esc(fullName(featured))}</span></p>
@@ -340,6 +356,7 @@ const homeBody = `${header()}
         <p class="hero-sub">شوف المواصفات كاملة والسعر في صفحة الجهاز، وكلّمنا على واتساب لو عايز تعرف أكتر.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="${url(featured)}">شوف الجهاز ${I.arrow}</a>
+          <a class="btn btn-ghost" href="products/index.html">كل الأجهزة</a>
         </div>
         <p class="hero-price"><b>${money(featured.price)}</b> ج.م · الدفع عند الاستلام</p>
       </div>
@@ -347,29 +364,82 @@ const homeBody = `${header()}
     </div>
   </section>
 
-  ${categoryBand()}
-
   ${trustStrip()}
 
-  <section class="catalogue" id="catalogue">
+  <section class="sec">
     <div class="wrap">
-      <div class="sec-head sec-head-row">
-        <div>
-          <h2>الأجهزة المتاحة</h2>
-          <p>${arNum(machines.length)} جهاز · آخر تحديث ${esc(arDate(data.updated))}</p>
+      ${secHead("أجهزة مختارة", `${arNum(machines.length)} جهاز متاح · آخر تحديث ${esc(arDate(data.updated))}`, { href: "products/index.html", label: "كل الأجهزة" })}
+      <div class="grid grid-4">${showcase.map((m) => card(m)).join("")}</div>
+    </div>
+  </section>
+
+  <section class="cats" aria-label="تصفح حسب النوع">
+    <div class="wrap">
+      <div class="cats-grid">
+        <div class="cats-forms">
+          <a class="cat cat-form" href="products/index.html?form=laptop">
+            <span class="cat-ic">${I.laptop}</span>
+            <span class="cat-txt"><b>لابتوبات</b><i>${arNum(laptops.length)} أجهزة</i></span>
+          </a>
+          <a class="cat cat-form" href="products/index.html?form=desktop">
+            <span class="cat-ic">${I.desktop}</span>
+            <span class="cat-txt"><b>كمبيوتر مكتبي</b><i>${arNum(desktops.length)} أجهزة</i></span>
+          </a>
+        </div>
+        <div class="cats-bands">
+          ${bands.map((b) => `<a class="cat cat-band" href="products/index.html?band=${b.id}"><b>${b.label}</b><i>${arNum(bandCount(b))} أجهزة</i></a>`).join("")}
         </div>
       </div>
+    </div>
+  </section>
 
+  ${reasons()}
+
+  <section class="sec sec-about">
+    <div class="wrap about-in">
+      <div class="about-copy">
+        <p class="eyebrow">عن الشركة</p>
+        <h2>أجهزة مستوردة مستعملة،<br>بمواصفات مكتوبة صح.</h2>
+        <p>إحنا بنبيع ووركستيشن ولابتوبات مستوردة مستعملة. كل جهاز بنكتب مواصفاته كاملة في صفحته — المعالج، الرامات، التخزين، كارت الشاشة، والشاشة — والسعر ظاهر من غير ما تسأل.</p>
+        <p><strong>مفيش ضمان مكتوب على الأجهزة.</strong> اللي بنعمله إنك بتشوف الجهاز بمواصفاته قبل الشراء، بتدفع عند الاستلام، ولو فيه أي استفسار بعد كده بتكلّمنا.</p>
+        <a class="link-more" href="about/index.html">اعرف أكتر عننا ${I.arrow}</a>
+      </div>
+      <ul class="about-facts">
+        <li><b>${arNum(machines.length)}</b><span>جهاز متاح دلوقتي</span></li>
+        <li><b>${arNum(new Set(machines.map((m) => m.brand)).size)}</b><span>ماركات: ${[...new Set(machines.map((m) => m.brand))].join(" · ")}</span></li>
+        <li><b>${money(Math.min(...machines.map((m) => m.price)))}</b><span>أقل سعر في الكتالوج، بالجنيه</span></li>
+      </ul>
+    </div>
+  </section>
+
+  ${ctaBand("عايز جهاز معين؟", "قول لنا الموديل اللي عاجبك على واتساب، وبنأكدلك إنه لسه متاح وسعره قبل أي حاجة.")}`,
+});
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+const productsPage = () => layout({
+  title: `كل الأجهزة | ${SITE.nameAr}`,
+  desc: `كتالوج الأجهزة المستوردة المتاحة دلوقتي: ${arNum(machines.length)} جهاز بمواصفات كاملة وسعر ظاهر. لابتوبات وووركستيشن وكمبيوتر مكتبي.`,
+  canonical: `${ORIGIN}/products/`,
+  rel: "../",
+  base: "../",
+  active: "products",
+  searchAction: "",
+  body: `${pageHero("المنتجات", "كل الأجهزة", `${arNum(machines.length)} جهاز متاح · آخر تحديث ${esc(arDate(data.updated))} · الأسعار نهائية والدفع عند الاستلام`, "")}
+  <section class="catalogue" id="catalogue">
+    <div class="wrap">
       <div class="filters">
+        <div class="chipset" data-filter="form">
+          <span class="chipset-lbl">النوع</span>
+          <button class="chip" data-val="" aria-pressed="true">الكل</button>
+          <button class="chip" data-val="laptop" aria-pressed="false">لابتوبات<i>${arNum(laptops.length)}</i></button>
+          <button class="chip" data-val="desktop" aria-pressed="false">كمبيوتر مكتبي<i>${arNum(desktops.length)}</i></button>
+        </div>
         <div class="chipset" data-filter="brand">
           <span class="chipset-lbl">الماركة</span>
           <button class="chip" data-val="" aria-pressed="true">الكل</button>
-          ${brands
-            .map(
-              (b) =>
-                `<button class="chip" data-val="${esc(b)}" aria-pressed="false">${esc(b)}<i>${arNum(brandCount(b))}</i></button>`
-            )
-            .join("")}
+          ${brands.map((b) => `<button class="chip" data-val="${esc(b)}" aria-pressed="false">${esc(b)}<i>${arNum(brandCount(b))}</i></button>`).join("")}
         </div>
         <div class="chipset" data-filter="band">
           <span class="chipset-lbl">السعر</span>
@@ -377,26 +447,174 @@ const homeBody = `${header()}
           ${bands.map((b) => `<button class="chip" data-val="${b.id}" aria-pressed="false">${b.label}</button>`).join("")}
         </div>
       </div>
-
-      ${group("لابتوبات", "ووركستيشن ولابتوبات 17 بوصة", laptops)}
-      ${group("كمبيوتر مكتبي", "أجهزة مكتبية وووركستيشن", desktops)}
-
+      <div class="grid">${sorted.map((m) => card(m, "../")).join("")}</div>
       <p class="empty" id="empty" hidden>مفيش جهاز مطابق للفلتر ده. جرّب كلمة تانية أو شيل الفلاتر.</p>
     </div>
   </section>
+  ${ctaBand("مش لاقي الموديل اللي بتدور عليه؟", "ابعتلنا اسم الموديل على واتساب وبنقولك لو متوفر أو لو جاي في الشحنة الجاية.")}`,
+});
 
-  ${reasons()}
-  ${aboutBlock()}
-  ${contactBlock()}
-</main>
-${footer()}
-<script src="assets/data.js"></script>
-<script src="assets/data.js"></script>
-<script src="assets/app.js" defer></script>
-</body>
-</html>`;
+/* ============================================================
+   ABOUT
+   ============================================================ */
+const aboutPage = () => layout({
+  title: `عن الشركة | ${SITE.nameAr}`,
+  desc: `مين إحنا وإيه اللي بنبيعه: ووركستيشن ولابتوبات مستوردة مستعملة من ${brands.join(" و")}، بمواصفات مكتوبة وسعر ظاهر ودفع عند الاستلام.`,
+  canonical: `${ORIGIN}/about/`,
+  rel: "../",
+  base: "../",
+  active: "about",
+  body: `${pageHero("عن الشركة", "إحنا مين", "بنبيع أجهزة مستوردة مستعملة، وكل حاجة عن الجهاز مكتوبة قبل ما تشتري.", "")}
+  <section class="sec">
+    <div class="wrap about-page">
+      <div class="about-copy">
+        <h2>بنبيع أجهزة ووركستيشن ولابتوبات مستوردة</h2>
+        <p>${esc(SITE.nameAr)} بيبيع ووركستيشن ولابتوبات وأجهزة مكتبية مستوردة مستعملة، ماركات ${brands.join(" و ")}. الأجهزة بتوصل من برّه، وبنعرضها بمواصفاتها زي ما هي — من غير ما نزوّد كلمة عشان تبيع.</p>
+        <p>كل جهاز ليه صفحة فيها المعالج والرامات والتخزين وكارت الشاشة والشاشة، والسعر النهائي ظاهر. لو موديل الجهاز أو كارت الشاشة مش متأكدين منه، بنكتب ده صريح في الصفحة وبنأكده قبل الشحن.</p>
+        <p>البيع بالدفع عند الاستلام وشحن لكل المحافظات. مفيش دفع أونلاين على الموقع، وبنأكد الطلب والسعر والشحن على واتساب قبل ما يتشحن.</p>
+        <p><strong>مفيش ضمان مكتوب على الأجهزة المستعملة</strong>، وبنقولها من الأول بدل ما نوعد بحاجة مش مضمونة.</p>
+      </div>
+      <aside class="about-side">
+        <div class="info-card">
+          <b>الماركات اللي بنتعامل فيها</b>
+          <ul class="brand-row">${brands.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+        </div>
+        <div class="info-card">
+          <b>بيانات الشركة</b>
+          <dl class="info-dl">
+            <div><dt>الاسم</dt><dd>${esc(SITE.nameAr)} · ${esc(SITE.nameLatin)}</dd></div>
+            <div><dt>سنة التأسيس</dt><dd>${CO.founded ? esc(CO.founded) : ph("founded", "تُضاف")}</dd></div>
+            <div><dt>العنوان</dt><dd>${CO.address ? esc(CO.address) : ph("address", "يُضاف")}</dd></div>
+            <div><dt>الموبايل</dt><dd dir="ltr">${SITE.phoneDisplay}</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
 
-/* ---------------- detail ---------------- */
+  <section class="sec sec-tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>إزاي بنوصف كل جهاز</h2>
+        <p>تلات قواعد بنمشي عليها في كل صفحة جهاز على الموقع.</p>
+      </div>
+      <div class="reasons-grid">
+        <div class="reason"><span>01</span><b>المواصفات من المصدر</b><p>المعالج والرامات والتخزين وكارت الشاشة بنكتبهم زي ما وردوا من وصف الجهاز، من غير تخمين.</p></div>
+        <div class="reason"><span>02</span><b>المش مؤكد بنقوله</b><p>لو الموديل أو كارت الشاشة مش مؤكد، بنكتب «بيتأكد عند الطلب» بدل ما نخترع رقم.</p></div>
+        <div class="reason"><span>03</span><b>الصورة مش الجهاز</b><p>لو الصورة للطراز مش للجهاز نفسه، بنكتب ده تحت الصورة في كل صفحة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  ${ctaBand("عايز تعرف أكتر عن جهاز معين؟", "كلّمنا على واتساب وقولنا الموديل، وبنرد عليك بتفاصيله الكاملة.")}`,
+});
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+const servicesPage = () => layout({
+  title: `الخدمات | ${SITE.nameAr}`,
+  desc: "التوصيل لكل المحافظات، الدفع عند الاستلام، تأكيد الجهاز قبل الشحن، والدعم على واتساب. إيه اللي بنقدمه بالظبط وإيه اللي مش بنقدمه.",
+  canonical: `${ORIGIN}/services/`,
+  rel: "../",
+  base: "../",
+  active: "services",
+  body: `${pageHero("الخدمات", "إيه اللي بنقدمه", "كل خدمة مكتوبة هنا هي حاجة بنعملها فعلاً، ومفيش وعود زيادة.", "")}
+  <section class="sec">
+    <div class="wrap">
+      <div class="svc-grid">
+        <article class="svc"><span class="svc-ic">${I.truck}</span><h3>توصيل لكل المحافظات</h3><p>بنشحن لكل محافظات مصر. تكلفة الشحن بتتحدد حسب المحافظة وبنأكدها معاك على واتساب قبل الشحن.</p></article>
+        <article class="svc"><span class="svc-ic">${I.cash}</span><h3>الدفع عند الاستلام</h3><p>بتستلم الجهاز وتشوفه، وبعدها بتدفع. مفيش دفع أونلاين على الموقع ومفيش تحويل قبل الاستلام.</p></article>
+        <article class="svc"><span class="svc-ic">${I.check}</span><h3>تأكيد الجهاز قبل الشحن</h3><p>بنأكد الموديل والمواصفات والسعر معاك على واتساب، وبنبعتلك صور الجهاز الفعلي قبل ما يتشحن.</p></article>
+        <article class="svc"><span class="svc-ic">${I.wa}</span><h3>دعم على واتساب</h3><p>أي سؤال عن جهاز — المواصفات، الحالة، الشحن — بتكلمنا عليه على واتساب على ${SITE.phoneDisplay}.</p></article>
+        <article class="svc"><span class="svc-ic">${I.box}</span><h3>كميات محدودة</h3><p>الأجهزة مستوردة، ومن كل موديل قطعة أو اتنين. عشان كده الكمية في السلة محدودة باتنين للجهاز الواحد.</p></article>
+        <article class="svc svc-warn"><span class="svc-ic">${I.doc}</span><h3>مفيش ضمان مكتوب</h3><p>الأجهزة مستعملة ومستوردة، ومفيش عليها ضمان مكتوب. بنقولها صريحة قبل الشراء عشان مفيش مفاجآت بعدين.</p></article>
+        ${
+          CO.extra_services
+            ? ""
+            : `<article class="svc svc-ph"><span class="svc-ic">${I.doc}</span><h3>خدمات إضافية</h3><p>${ph("extra_services", "استبدال / توريد شركات / أي خدمة تانية — تُضاف بعد التأكيد")}</p></article>`
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tint">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>إزاي تطلب</h2>
+        <p>أربع خطوات من غير تعقيد.</p>
+      </div>
+      <ol class="steps">
+        <li><span>1</span><b>اختار الجهاز</b><p>اتفرج على الأجهزة والمواصفات والسعر، وافتح صفحة الجهاز اللي عاجبك.</p></li>
+        <li><span>2</span><b>ضيفه للسلة</b><p>ضيف الجهاز للسلة، وعدّل الكمية لو عايز (بحد أقصى ٢ للجهاز الواحد).</p></li>
+        <li><span>3</span><b>اكتب بياناتك</b><p>الاسم والموبايل والمحافظة والعنوان في صفحة إتمام الطلب.</p></li>
+        <li><span>4</span><b>الطلب يوصلك على واتساب</b><p>بنستلم طلبك على واتساب، بنأكد السعر والشحن، وبنشح والدفع عند الاستلام.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  ${ctaBand("عندك سؤال عن الشحن أو الدفع؟", "كلّمنا على واتساب وبنوضحلك كل حاجة قبل ما تطلب.")}`,
+});
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+const contactPage = () => layout({
+  title: `تواصل معنا | ${SITE.nameAr}`,
+  desc: `كلّمنا على ${SITE.phoneDisplay} أو على واتساب. بنرد على استفسارات الأجهزة والأسعار والشحن.`,
+  canonical: `${ORIGIN}/contact/`,
+  rel: "../",
+  base: "../",
+  active: "contact",
+  body: `${pageHero("تواصل", "تواصل معنا", "قول لنا عايز إيه، وبنرد عليك بأسرع طريقة.", "")}
+  <section class="sec">
+    <div class="wrap contact-page">
+      <div class="contact-cards">
+        <a class="ccard ccard-main" href="${waGeneral}">
+          <span class="ccard-ic">${I.wa}</span>
+          <b>واتساب</b>
+          <span>أسرع طريقة للرد — ابعتلنا الموديل أو سؤالك</span>
+          <em dir="ltr">${SITE.phoneDisplay}</em>
+        </a>
+        <a class="ccard" href="tel:${SITE.tel}">
+          <span class="ccard-ic">${I.phone}</span>
+          <b>اتصال</b>
+          <span>لو تحب تكلمنا مباشرة</span>
+          <em dir="ltr">${SITE.phoneDisplay}</em>
+        </a>
+        ${
+          CO.facebook
+            ? `<a class="ccard" href="${esc(CO.facebook)}"><span class="ccard-ic">${I.fb}</span><b>فيسبوك</b><span>صفحتنا على فيسبوك</span><em>افتح الصفحة</em></a>`
+            : `<div class="ccard ccard-ph"><span class="ccard-ic">${I.fb}</span><b>فيسبوك</b><span>صفحتنا على فيسبوك</span><em>${ph("facebook", "رابط الصفحة — يُضاف")}</em></div>`
+        }
+        ${
+          CO.youtube
+            ? `<a class="ccard" href="${esc(CO.youtube)}"><span class="ccard-ic">${I.yt}</span><b>يوتيوب</b><span>فيديوهات الأجهزة</span><em>افتح القناة</em></a>`
+            : `<div class="ccard ccard-ph"><span class="ccard-ic">${I.yt}</span><b>يوتيوب</b><span>فيديوهات الأجهزة</span><em>${ph("youtube", "رابط القناة — يُضاف")}</em></div>`
+        }
+      </div>
+
+      <aside class="contact-side">
+        <div class="info-card">
+          <b>بيانات التواصل</b>
+          <dl class="info-dl">
+            <div><dt>${I.phone} الموبايل</dt><dd dir="ltr"><a href="tel:${SITE.tel}">${SITE.phoneDisplay}</a></dd></div>
+            <div><dt>${I.wa} واتساب</dt><dd>نفس رقم الموبايل</dd></div>
+            <div><dt>${I.pin} العنوان</dt><dd>${CO.address ? esc(CO.address) : ph("address", "يُضاف")}</dd></div>
+            <div><dt>${I.clock} مواعيد العمل</dt><dd>${CO.hours ? esc(CO.hours) : ph("hours", "تُضاف")}</dd></div>
+            <div><dt>${I.truck} الشحن</dt><dd>لكل محافظات مصر · الدفع عند الاستلام</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  ${ctaBand("جاهز تطلب؟", "اختار جهازك من الكتالوج، أو ابعتلنا الموديل اللي بتدور عليه على واتساب.")}`,
+});
+
+/* ============================================================
+   PRODUCT PAGE
+   ============================================================ */
 const detailPage = (m) => {
   const others = machines
     .filter((x) => x.id !== m.id && x.form === m.form)
@@ -418,20 +636,11 @@ const detailPage = (m) => {
     offers: { "@type": "Offer", price: m.price, priceCurrency: "EGP", availability: "https://schema.org/InStock" },
   };
 
-  return `${head({
-    title: `${fullName(m)}${m.variant ? " — " + m.variant : ""} — ${money(m.price)} ج.م | ${SITE.nameAr}`,
-    desc: `${fullName(m)}${m.variant ? " — " + m.variant : ""}. ${m.specs.map((s) => `${s.label}: ${s.value}`).join("، ")}. السعر ${money(m.price)} جنيه، الدفع عند الاستلام.`,
-    rel: "../../",
-    canonical: `https://kareeem01000.github.io/laptops/${url(m)}`,
-    ogType: "product",
-    bodyClass: "has-buybar",
-  })}
-${header("../../", m.form === "laptop" ? "لابتوبات" : "كمبيوتر مكتبي")}
-<main id="main">
-  <div class="wrap">
+  const body = `<div class="wrap">
     <nav class="crumbs" aria-label="مسار">
       <a href="../../index.html">الرئيسية</a><span>/</span>
-      <a href="../../index.html#catalogue">${m.form === "laptop" ? "لابتوبات" : "كمبيوتر مكتبي"}</a><span>/</span>
+      <a href="../../products/index.html">المنتجات</a><span>/</span>
+      <a href="../../products/index.html?form=${m.form}">${m.form === "laptop" ? "لابتوبات" : "كمبيوتر مكتبي"}</a><span>/</span>
       <span class="crumb-here">${esc(m.title)}</span>
     </nav>
 
@@ -443,7 +652,7 @@ ${header("../../", m.form === "laptop" ? "لابتوبات" : "كمبيوتر م
       <aside class="pdp-panel">
         <p class="pdp-brand">${esc(m.brand)}</p>
         <h1>${esc(m.title)}</h1>
-        ${m.variant ? `<p class="pdp-var">${esc(m.variant)}</p>` : ""}
+        ${m.variant ? `<p class="pdp-var">${bidi(m.variant)}</p>` : ""}
         <p class="pdp-cond">${esc(condLine(m))}</p>
         <div class="pdp-price">
           <span class="pdp-price-v">${money(m.price)}<i>ج.م</i></span>
@@ -466,7 +675,7 @@ ${header("../../", m.form === "laptop" ? "لابتوبات" : "كمبيوتر م
       <h2>المواصفات</h2>
       <table class="spec-table">
         <tbody>
-          ${m.specs.map((s) => `<tr><th scope="row">${esc(s.label)}</th><td>${esc(s.value)}</td></tr>`).join("")}
+          ${m.specs.map((s) => `<tr><th scope="row">${esc(s.label)}</th><td>${bidi(s.value)}</td></tr>`).join("")}
           <tr><th scope="row">النوع</th><td>${m.form === "laptop" ? "لابتوب" : "كمبيوتر مكتبي"}</td></tr>
           <tr><th scope="row">الحالة</th><td>${esc(m.condition || "تُوصَف عند الطلب")}</td></tr>
         </tbody>
@@ -477,45 +686,47 @@ ${header("../../", m.form === "laptop" ? "لابتوبات" : "كمبيوتر م
       </div>
     </section>
 
-    ${reasons()}
-
     ${
       others.length
         ? `<section class="related">
-      <div class="wrap">
-        <div class="sec-head"><h2>أجهزة قريبة في السعر</h2></div>
-        <div class="grid">${others.map((x) => card(x, "../../")).join("")}</div>
-      </div>
+      <div class="sec-head"><h2>أجهزة قريبة في السعر</h2></div>
+      <div class="grid">${others.map((x) => card(x, "../../")).join("")}</div>
     </section>`
         : ""
     }
   </div>
-</main>
-<div class="buybar">
-  <span class="p">${money(m.price)}<i>ج.م</i></span>
-  <button class="btn btn-primary" type="button" data-add="${esc(m.id)}">${I.cart} <span>أضف للسلة</span></button>
-</div>
-${footer("../../")}
-<script src="../../assets/data.js"></script>
-<script src="../../assets/app.js" defer></script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
-</body>
-</html>`;
+  <div class="buybar">
+    <span class="p">${money(m.price)}<i>ج.م</i></span>
+    <button class="btn btn-primary" type="button" data-add="${esc(m.id)}">${I.cart} <span>أضف للسلة</span></button>
+  </div>`;
+
+  return layout({
+    title: `${fullName(m)}${m.variant ? " — " + m.variant : ""} — ${money(m.price)} ج.م | ${SITE.nameAr}`,
+    desc: `${fullName(m)}${m.variant ? " — " + m.variant : ""}. ${m.specs.map((s) => `${s.label}: ${s.value}`).join("، ")}. السعر ${money(m.price)} جنيه، الدفع عند الاستلام.`,
+    rel: "../../",
+    base: "../../",
+    active: "products",
+    canonical: `${ORIGIN}/${url(m)}`,
+    ogType: "product",
+    bodyClass: "has-buybar",
+    body,
+    scripts: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
+  });
 };
 
-/* ---------------- cart ---------------- */
-const cartPage = () => `${head({
+/* ============================================================
+   CART
+   ============================================================ */
+const cartPage = () => layout({
   title: `سلة المشتريات | ${SITE.nameAr}`,
   desc: "راجع الأجهزة اللي في السلة، عدّل الكميات، وكمّل الطلب بالدفع عند الاستلام.",
   rel: "../",
   base: "../",
-  canonical: "https://kareeem01000.github.io/laptops/cart/",
+  canonical: `${ORIGIN}/cart/`,
   noindex: true,
   bodyClass: "page-cart",
-})}
-${header("../")}
-<main id="main">
-  <div class="wrap">
+  active: "",
+  body: `<div class="wrap">
     <nav class="crumbs" aria-label="مسار">
       <a href="../index.html">الرئيسية</a><span>/</span><span class="crumb-here">السلة</span>
     </nav>
@@ -527,15 +738,12 @@ ${header("../")}
       <div class="cart-main" id="cart-root" aria-live="polite"></div>
       <aside class="cart-side" id="cart-side" hidden></aside>
     </div>
-  </div>
-</main>
-${footer("../")}
-<script src="../assets/data.js"></script>
-<script src="../assets/app.js" defer></script>
-</body>
-</html>`;
+  </div>`,
+});
 
-/* ---------------- checkout ---------------- */
+/* ============================================================
+   CHECKOUT
+   ============================================================ */
 const GOVS = [
   "القاهرة", "الجيزة", "الإسكندرية", "القليوبية", "الشرقية", "الدقهلية", "البحيرة", "المنوفية",
   "الغربية", "كفر الشيخ", "دمياط", "بورسعيد", "الإسماعيلية", "السويس", "شمال سيناء", "جنوب سيناء",
@@ -543,18 +751,16 @@ const GOVS = [
   "الوادي الجديد", "مطروح",
 ];
 
-const checkoutPage = () => `${head({
+const checkoutPage = () => layout({
   title: `إتمام الطلب | ${SITE.nameAr}`,
   desc: "اكتب بياناتك وهنبعتلك الطلب على واتساب، والدفع عند الاستلام.",
   rel: "../",
   base: "../",
-  canonical: "https://kareeem01000.github.io/laptops/checkout/",
+  canonical: `${ORIGIN}/checkout/`,
   noindex: true,
   bodyClass: "page-checkout",
-})}
-${header("../")}
-<main id="main">
-  <div class="wrap">
+  active: "",
+  body: `<div class="wrap">
     <nav class="crumbs" aria-label="مسار">
       <a href="../index.html">الرئيسية</a><span>/</span>
       <a href="../cart/">السلة</a><span>/</span><span class="crumb-here">إتمام الطلب</span>
@@ -611,39 +817,36 @@ ${header("../")}
         </div>
         <div class="co-empty" id="co-empty" hidden>
           <p>السلة فاضية، مفيش حاجة تتبعت.</p>
-          <a class="btn btn-ghost btn-block" href="../index.html#catalogue">شوف الأجهزة المتاحة</a>
+          <a class="btn btn-ghost btn-block" href="../products/index.html">شوف الأجهزة المتاحة</a>
         </div>
       </aside>
     </div>
-  </div>
-</main>
-${footer("../")}
-<script src="../assets/data.js"></script>
-<script src="../assets/app.js" defer></script>
-</body>
-</html>`;
+  </div>`,
+});
 
-/* ---------------- write ---------------- */
+/* ============================================================
+   WRITE
+   ============================================================ */
 for (const d of ["laptop", "desktop"]) {
   const p = join(ROOT, d);
   if (existsSync(p)) rmSync(p, { recursive: true });
 }
-writeFileSync(join(ROOT, "index.html"), homeBody.replace(/^/, head({
-  title: `${SITE.nameAr} — ووركستيشن ولابتوبات مستوردة بمواصفات مكتوبة`,
-  desc: SITE.description,
-  canonical: "https://kareeem01000.github.io/laptops/",
-})));
+for (const d of ["products", "about", "services", "contact", "cart", "checkout"]) {
+  mkdirSync(join(ROOT, d), { recursive: true });
+}
+
+writeFileSync(join(ROOT, "index.html"), homePage());
+writeFileSync(join(ROOT, "products/index.html"), productsPage());
+writeFileSync(join(ROOT, "about/index.html"), aboutPage());
+writeFileSync(join(ROOT, "services/index.html"), servicesPage());
+writeFileSync(join(ROOT, "contact/index.html"), contactPage());
+writeFileSync(join(ROOT, "cart/index.html"), cartPage());
+writeFileSync(join(ROOT, "checkout/index.html"), checkoutPage());
 
 for (const m of machines) {
   mkdirSync(join(ROOT, m.form, m.id), { recursive: true });
   writeFileSync(join(ROOT, m.form, m.id, "index.html"), detailPage(m));
 }
-
-mkdirSync(join(ROOT, "cart"), { recursive: true });
-writeFileSync(join(ROOT, "cart", "index.html"), cartPage());
-
-mkdirSync(join(ROOT, "checkout"), { recursive: true });
-writeFileSync(join(ROOT, "checkout", "index.html"), checkoutPage());
 
 /* the catalogue as data for the cart, the badge and the order text */
 const catalogue = {
@@ -654,6 +857,7 @@ const catalogue = {
     form: m.form,
     brand: m.brand,
     title: m.variant ? `${m.title} — ${m.variant}` : m.title,
+    short: shortLabel(m),
     price: m.price,
     url: url(m),
     thumb: m.images && m.images.length ? m.images[0] : null,
@@ -662,4 +866,5 @@ const catalogue = {
 };
 writeFileSync(join(ROOT, "assets", "data.js"), `/* generated by build.mjs — do not edit */\nwindow.LI = ${JSON.stringify(catalogue)};\n`);
 
-console.log(`built: index.html + ${machines.length} detail pages + cart + checkout (${machines.length} machines)`);
+console.log(`built: home + products + about + services + contact + cart + checkout + ${machines.length} product pages`);
+if (PH.size) console.log(`placeholders used: ${[...PH].join(", ")}`);
