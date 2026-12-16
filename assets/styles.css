@@ -531,7 +531,13 @@ body.has-buybar .toast{bottom:84px}
 .contact-page{display:grid;gap:26px}
 @media(min-width:900px){.contact-page{grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}}
 .contact-cards{display:grid;gap:14px}
-@media(min-width:600px){.contact-cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:600px){
+  .contact-cards{grid-template-columns:repeat(2,1fr)}
+  .contact-cards .ccard-main{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;padding:20px 24px}
+  .contact-cards .ccard-main .ccard-ic{margin-bottom:0;width:44px;height:44px;flex:none}
+  .contact-cards .ccard-main span{flex:1}
+  .contact-cards .ccard-main em{margin-top:0}
+}
 .ccard{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:border-color .15s,box-shadow .15s}
 a.ccard:hover{border-color:var(--line-2);box-shadow:0 8px 26px rgba(16,20,24,.07)}
 .ccard-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--page);color:var(--ink);margin-bottom:8px}
