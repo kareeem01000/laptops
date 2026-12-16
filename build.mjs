@@ -34,16 +34,17 @@ const esc = (s) =>
 const money = (n) => Number(n).toLocaleString("en-US");
 const AR_DIGITS = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
 const arNum = (n) => String(n).split("").map((c) => (/[0-9]/.test(c) ? AR_DIGITS[+c] : c)).join("");
+const arMoney = (n) => arNum(Number(n).toLocaleString("en-US"));
 const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const arDate = (iso) => {
   const [y, m, d] = String(iso).split("-").map(Number);
-  return `${d} ${AR_MONTHS[m - 1]} ${y}`;
+  return `${arNum(d)} ${AR_MONTHS[m - 1]} ${arNum(y)}`;
 };
 const url = (m) => `${m.form}/${m.id}/`;
 const fullName = (m) => (m.title.includes(m.brand) ? m.title : `${m.brand} ${m.title}`);
 const waHref = (m) =>
   `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
-    `أهلاً، عايز أعرف تفاصيل ${fullName(m)} — السعر ${money(m.price)} جنيه. لسه متاح؟`
+    `أهلاً، عايز أعرف تفاصيل ${fullName(m)} — السعر ${arMoney(m.price)} جنيه. لسه متاح؟`
   )}`;
 const waGeneral = `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
   "أهلاً، عايز أعرف الأجهزة المتاحة دلوقتي."
@@ -61,11 +62,27 @@ const I = {
   box: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7Z"/><path d="M3.5 7 12 11.4 20.5 7M12 11.4v9.8"/></svg>`,
 };
 
-/* ---------------- placeholder art ---------------- */
-const phArt = (form) =>
-  form === "desktop"
-    ? `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="88" y="14" width="64" height="118" rx="6"/><circle cx="120" cy="36" r="7"/><path d="M104 62h32M104 74h32M104 86h32"/><path d="M74 136h92"/></svg>`
-    : `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="52" y="18" width="136" height="86" rx="6"/><rect x="60" y="26" width="120" height="70" rx="2" opacity=".4"/><path d="M32 108h176l-10 16H42z"/><path d="M104 116h32"/></svg>`;
+/* ---------------- typographic spec plate (no photo) ---------------- */
+const plate = (m) => {
+  const hasDash = m.title.includes("\u2014");
+  const screen = (m.specs.find((x) => x.label === "الشاشة") || {}).value;
+  const kicker = hasDash
+    ? m.title.split("\u2014")[0].trim()
+    : screen || (m.form === "laptop" ? "لابتوب" : "كمبيوتر مكتبي");
+  const uncertainModel = (m.uncertain || []).includes("model");
+  const headline = uncertainModel ? m.specs[0].value.split("\u2014")[0].trim() : m.title;
+  const rest = m.specs.filter((s) => s.value.split("\u2014")[0].trim() !== headline).slice(0, 3);
+  return `<div class="plate">
+      <span class="plate-brand">${esc(m.brand)}</span>
+      <div class="plate-mid">
+        <span class="plate-kick">${esc(kicker)}</span>
+        <b class="plate-name">${esc(headline)}</b>
+      </div>
+      <ul class="plate-specs">${rest
+        .map((s) => `<li><i>${esc(s.label)}</i><span>${esc(s.value)}</span></li>`)
+        .join("")}</ul>
+    </div>`;
+};
 
 const MEDIA_NOTE = "الصور للطراز، والجهاز نفسه بيتأكد قبل الشحن.";
 
@@ -74,7 +91,7 @@ const mediaInner = (m, opts = {}) => {
     const alt = opts.alt || `${fullName(m)}`;
     return `<img src="${opts.rel || ""}${esc(m.images[0])}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="media-note">${MEDIA_NOTE}</span>`;
   }
-  return `<div class="ph">${phArt(m.form)}<span class="ph-lbl">صورة الجهاز تُضاف هنا</span></div>`;
+  return plate(m);
 };
 
 const badges = (m) => {
@@ -111,7 +128,7 @@ const card = (m, rel = "") => {
       ${specs.map((s) => `<li><span class="k">${esc(s.label)}</span><span class="v">${esc(s.value)}</span></li>`).join("")}
     </ul>
     <div class="card-foot">
-      <div class="price"><b>${money(m.price)}</b><span>ج.م</span></div>
+      <div class="price"><b>${arMoney(m.price)}</b><span>ج.م</span></div>
       <a class="card-link" href="${rel}${url(m)}">التفاصيل ${I.arrow}</a>
     </div>
   </div>
@@ -211,16 +228,16 @@ const brands = [...new Set(machines.map((m) => m.brand))].sort();
 const brandCount = (b) => machines.filter((m) => m.brand === b).length;
 
 const bands = [
-  { id: "b1", label: "أقل من 10,000", test: (p) => p < 10000 },
-  { id: "b2", label: "10 – 20 ألف", test: (p) => p >= 10000 && p < 20000 },
-  { id: "b3", label: "20 – 30 ألف", test: (p) => p >= 20000 && p < 30000 },
-  { id: "b4", label: "أكثر من 30 ألف", test: (p) => p >= 30000 },
+  { id: "b1", label: "أقل من ١٠ ألف", test: (p) => p < 10000 },
+  { id: "b2", label: "١٠ – ٢٠ ألف", test: (p) => p >= 10000 && p < 20000 },
+  { id: "b3", label: "٢٠ – ٣٠ ألف", test: (p) => p >= 20000 && p < 30000 },
+  { id: "b4", label: "أكثر من ٣٠ ألف", test: (p) => p >= 30000 },
 ];
 
 const group = (title, note, list) => `<section class="group" data-group="${list[0]?.form || ""}">
   <div class="group-head">
     <h2>${title}</h2>
-    <span class="count" data-count data-n="${list.length}">${arNum(list.length)}</span>
+    <span class="count" data-count data-n="${list.length}">${arNum(list.length)}</span><span class="count-u">أجهزة</span>
     <span class="note">${note}</span>
   </div>
   <div class="grid">${list.map((m) => card(m)).join("")}</div>
@@ -270,7 +287,7 @@ const homeBody = `<main>
           ${brands
             .map(
               (b) =>
-                `<button class="chip" data-val="${esc(b)}" aria-pressed="false">${esc(b)} <span class="n">${brandCount(b)}</span></button>`
+                `<button class="chip" data-val="${esc(b)}" aria-pressed="false">${esc(b)} <span class="n">${arNum(brandCount(b))}</span></button>`
             )
             .join("")}
         </div>
@@ -364,7 +381,7 @@ const detailPage = (m) => {
         ${m.condition ? `<div class="d-cond">${esc(m.condition)}</div>` : `<div class="d-cond" style="--ok:#8A8780">الحالة تُوصَف عند الطلب</div>`}
 
         <div class="price-plate">
-          <div class="p"><b>${money(m.price)}</b><span class="cur">جنيه</span></div>
+          <div class="p"><b>${arMoney(m.price)}</b><span class="cur">جنيه</span></div>
           <div class="note">السعر نهائي<br>الدفع عند الاستلام</div>
         </div>
 
@@ -409,13 +426,13 @@ const detailPage = (m) => {
 </main>
 
 <div class="buybar">
-  <div class="p"><b>${money(m.price)}</b><span>ج.م</span></div>
+  <div class="p"><b>${arMoney(m.price)}</b><span>ج.م</span></div>
   <a class="btn btn-gold" href="${waHref(m)}">${I.wa} اسأل عنه</a>
 </div>`;
 
   return doc({
-    title: `${fullName(m)} — ${money(m.price)} جنيه | ${SITE.nameAr}`,
-    desc: `${fullName(m)}: ${m.specs.map((s) => `${s.label} ${s.value}`).join("، ")}. السعر ${money(m.price)} جنيه، الدفع عند الاستلام وشحن لكل المحافظات.`,
+    title: `${fullName(m)} — ${arMoney(m.price)} جنيه | ${SITE.nameAr}`,
+    desc: `${fullName(m)}: ${m.specs.map((s) => `${s.label} ${s.value}`).join("، ")}. السعر ${arMoney(m.price)} جنيه، الدفع عند الاستلام وشحن لكل المحافظات.`,
     rel: "../../",
     extra: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
     body,

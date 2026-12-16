@@ -215,7 +215,8 @@ p{margin:0}
 .group{margin-top:clamp(26px,4vw,44px)}
 .group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .group-head h2{font-size:clamp(19px,2.8vw,24px);font-weight:600}
-.group-head .count{font-family:var(--mono);font-size:11px;color:var(--fg-3);letter-spacing:.06em}
+.group-head .count{font-family:var(--sans);font-size:14px;color:var(--gold);letter-spacing:0;font-variant-numeric:normal;font-weight:600}
+.group-head .count-u{font-size:11px;color:var(--fg-3);margin-inline-start:4px}
 .group-head .note{margin-inline-start:auto;font-size:12.5px;color:var(--fg-3);text-align:left}
 
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
@@ -280,7 +281,7 @@ p{margin:0}
 
 .card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:15px;border-top:1px solid var(--line);margin-block-start:16px}
 .price{display:flex;align-items:baseline;gap:5px}
-.price b{font-family:var(--mono);font-size:20px;font-weight:500;letter-spacing:-.02em;direction:ltr}
+.price b{font-family:var(--sans);font-size:20px;font-weight:600;letter-spacing:0;direction:ltr}
 .price span{font-size:11px;color:var(--fg-3)}
 .card-link{font-size:12px;color:var(--gold);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .card-link svg{width:13px;height:13px;transform:rotate(180deg)}
@@ -358,7 +359,7 @@ p{margin:0}
   background:linear-gradient(150deg,rgba(201,169,97,.09),rgba(201,169,97,.02));
 }
 .price-plate .p{display:flex;align-items:baseline;gap:7px}
-.price-plate b{font-family:var(--mono);font-size:clamp(28px,6vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1;direction:ltr}
+.price-plate b{font-family:var(--sans);font-size:clamp(28px,6vw,38px);font-weight:600;letter-spacing:0;line-height:1;direction:ltr}
 .price-plate .cur{font-size:13px;color:var(--fg-2)}
 .price-plate .note{font-size:11.5px;color:var(--fg-3);text-align:left;line-height:1.6}
 
@@ -392,7 +393,7 @@ p{margin:0}
   border-top:1px solid var(--line-2);
 }
 .buybar .p{display:flex;align-items:baseline;gap:4px}
-.buybar .p b{font-family:var(--mono);font-size:17px;font-weight:500;direction:ltr}
+.buybar .p b{font-family:var(--sans);font-size:17px;font-weight:600;direction:ltr}
 .buybar .p span{font-size:10.5px;color:var(--fg-3)}
 .buybar .btn{flex:1;height:44px}
 @media (min-width:920px){.buybar{display:none}}
@@ -422,3 +423,51 @@ section[id]{scroll-margin-top:84px}
   letter-spacing:0;
 }
 .d-media .media-note{font-size:11.5px;padding:10px 12px}
+
+
+/* ---------- typographic spec plate: the designed card for a machine with no photo ---------- */
+.plate{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding:16px 16px 13px;overflow:hidden;
+  background:
+    radial-gradient(120% 85% at 12% 0%,rgba(201,169,97,.11),transparent 62%),
+    linear-gradient(158deg,#12121A,#0A0A0E 78%);
+}
+.plate::before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,169,97,.15);pointer-events:none}
+.plate::after{content:"";position:absolute;top:9px;left:9px;width:26px;height:26px;pointer-events:none;
+  border-top:1px solid var(--gold-line);border-left:1px solid var(--gold-line);opacity:.85}
+.plate-brand{
+  position:relative;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold);opacity:.92;direction:ltr;text-align:left
+}
+.plate-mid{position:relative;margin:auto 0;padding:6px 2px}
+.plate-kick{display:block;font-size:10px;color:var(--fg-3);margin-bottom:5px;letter-spacing:.01em}
+.plate-name{
+  display:block;font-size:clamp(18px,4.6vw,25px);line-height:1.2;font-weight:600;
+  color:var(--fg);letter-spacing:-.012em;text-wrap:balance;word-break:break-word
+}
+.plate-specs{
+  position:relative;list-style:none;margin:0;padding:9px 2px 0;display:flex;gap:9px;
+  border-top:1px solid rgba(255,255,255,.085)
+}
+.plate-specs li{flex:1 1 0;min-width:0}
+.plate-specs i{display:block;font-style:normal;font-size:8.5px;color:var(--fg-3);margin-bottom:3px}
+.plate-specs span{
+  display:block;font-size:10.5px;line-height:1.35;color:var(--fg-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.d-media .plate{padding:24px 24px 18px}
+.d-media .plate::before{inset:14px}
+.d-media .plate::after{top:14px;left:14px;width:38px;height:38px}
+.d-media .plate-name{font-size:clamp(23px,5.4vw,34px)}
+.d-media .plate-kick{font-size:12px}
+.d-media .plate-specs span{font-size:12.5px}
+.d-media .plate-specs i{font-size:10px}
+@media (max-width:400px){
+  .plate{padding:13px 13px 11px}
+  .plate::before{inset:7px}
+  .plate::after{top:7px;left:7px;width:20px;height:20px}
+  .plate-name{font-size:clamp(16px,4.4vw,20px)}
+  .plate-specs i{font-size:8px}
+  .plate-specs span{font-size:9.5px}
+}
