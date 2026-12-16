@@ -49,6 +49,12 @@ const sameTitle = (m) => machines.filter((x) => x.title === m.title && x.id !== 
 /* availability is per machine, tied to the date we last saw it in a source */
 const availLabel = (m) => (m.checked ? `متوفر · آخر تحديث ${arDate(m.checked)}` : "اسأل عن التوفر");
 const availShort = (m) => (m.checked ? `متوفر · تحديث ${arDate(m.checked)}` : "اسأل عن التوفر");
+/* narrow screens get a quieter label: no year, no dot */
+const arDayMonth = (iso) => {
+  const [, m, d] = String(iso).split("-").map(Number);
+  return `${arNum(d)} ${AR_MONTHS[m - 1]}`;
+};
+const availMini = (m) => (m.checked ? `متوفر · ${arDayMonth(m.checked)}` : "اسأل عن التوفر");
 const availClass = (m) => (m.checked ? "is-in" : "is-ask");
 const waHref = (m) =>
   `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
@@ -150,7 +156,7 @@ const cardChips = (m) => {
 const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}" data-price="${m.price}" data-form="${m.form}"
   data-q="${esc([m.brand, m.title, m.variant || "", m.condition || "", m.form === "laptop" ? "لابتوب laptop" : "كمبيوتر مكتبي desktop", ...m.specs.map((s) => s.value)].join(" ").toLowerCase())}">
   <a class="card-link" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">
-    <div class="card-media">${sameTitle(m).length ? `<span class="unit-badge">وحدة مستقلة</span>` : ""}<span class="avail-pill ${availClass(m)}">${availShort(m)}</span>${mediaTile(m, { rel })}</div>
+    <div class="card-media">${sameTitle(m).length ? `<span class="unit-badge">وحدة مستقلة</span>` : ""}<span class="avail-pill ${availClass(m)}"><span class="avail-full">${availShort(m)}</span><span class="avail-min">${availMini(m)}</span></span>${mediaTile(m, { rel })}</div>
   </a>
   <div class="card-body">
     <a class="card-head" href="${rel}${url(m)}">

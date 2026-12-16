@@ -178,6 +178,14 @@ ul{margin:0;padding:0;list-style:none}
 .avail-pill{position:absolute;top:10px;inset-inline-end:10px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.94);font-size:11px;line-height:1.7;color:var(--ink-2);white-space:nowrap}
 .avail-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75;flex:none}
 .avail-pill.is-in{color:#1B6B43;border-color:#CFE3D6;background:rgba(240,249,243,.96)}
+.avail-pill .avail-min{display:none}
+/* below 431px the pill drops the year and the dot so it stops shouting on a phone card */
+@media (max-width:430px){
+  .avail-pill{padding:2px 8px}
+  .avail-pill::before{display:none}
+  .avail-pill .avail-full{display:none}
+  .avail-pill .avail-min{display:inline}
+}
 .pdp-avail{display:flex;width:fit-content;align-items:center;gap:7px;margin:-6px 0 16px;padding:4px 11px;border:1px solid var(--line-2);border-radius:999px;font-size:12px;line-height:1.7;color:var(--ink-2)}
 .pdp-avail::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8;flex:none}
 .pdp-avail.is-in{color:#1B6B43;border-color:#CFE3D6;background:#F1F8F4}
