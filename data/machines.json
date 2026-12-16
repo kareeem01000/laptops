@@ -4,7 +4,7 @@
     {
       "id": "lenovo-tiny-i3-8th",
       "form": "desktop",
-      "brand": "Lenovo",
+      "brand": "LENOVO",
       "title": "مكتبي صغير — Core i3 جيل 8",
       "condition": "من الداخل بحالة الزيرو (وصف المورد)",
       "price": 6800,
@@ -31,7 +31,8 @@
         "model"
       ],
       "images": [],
-      "image_kind": null
+      "image_kind": null,
+      "variant": null
     },
     {
       "id": "hp-z6-g4",
@@ -66,12 +67,13 @@
       "images": [
         "assets/img/hp-z6-g4.png"
       ],
-      "image_kind": "illustrative"
+      "image_kind": "illustrative",
+      "variant": null
     },
     {
       "id": "fujitsu-celeron-6th",
       "form": "desktop",
-      "brand": "Fujitsu",
+      "brand": "FUJITSU",
       "title": "مكتبي — Celeron جيل 6",
       "condition": "حالة ممتازة (وصف المورد)",
       "price": 4900,
@@ -98,12 +100,13 @@
         "model"
       ],
       "images": [],
-      "image_kind": null
+      "image_kind": null,
+      "variant": null
     },
     {
       "id": "lenovo-i3-7th-desktop",
       "form": "desktop",
-      "brand": "Lenovo",
+      "brand": "LENOVO",
       "title": "مكتبي — Core i3 جيل 7",
       "condition": "حالة زي الجديد (وصف المورد)",
       "price": 6000,
@@ -130,20 +133,22 @@
         "model"
       ],
       "images": [],
-      "image_kind": null
+      "image_kind": null,
+      "variant": null
     },
     {
       "id": "hp-zbook-17-g3",
       "form": "laptop",
       "brand": "HP",
-      "title": "ZBook 17 G3",
-      "condition": "حالة ممتازة — جسم معدني، كاميرا، وبصمة (وصف المورد)",
+      "title": "ZBOOK 17G3",
+      "variant": null,
       "price": 17000,
       "added": "2026-12-14",
+      "condition": null,
       "specs": [
         {
           "label": "المعالج",
-          "value": "Core i7 جيل 6 HQ"
+          "value": "Core i7 HQ جيل 6"
         },
         {
           "label": "الرامات",
@@ -155,16 +160,14 @@
         },
         {
           "label": "كرت الشاشة",
-          "value": "NVIDIA — 4 جيجا"
+          "value": "NVIDIA — 4 جيجا DDR5"
         },
         {
           "label": "الشاشة",
-          "value": "17.3 بوصة"
+          "value": "17.3 بوصة LED"
         }
       ],
-      "notes": [
-        "حالة الجهاز من كلام المورد."
-      ],
+      "notes": [],
       "uncertain": [],
       "images": [
         "assets/img/hp-zbook-17-g3.png"
@@ -172,17 +175,18 @@
       "image_kind": "illustrative"
     },
     {
-      "id": "dell-precision-7720-i7-7th",
+      "id": "dell-precision-7720-nvidia-6g",
       "form": "laptop",
-      "brand": "Dell",
-      "title": "Precision 7720 — Core i7 جيل 7",
-      "condition": null,
+      "brand": "DELL",
+      "title": "PRECISION 7720",
+      "variant": "كرت NVIDIA 6 جيجا DDR5",
       "price": 19000,
       "added": "2026-12-14",
+      "condition": null,
       "specs": [
         {
           "label": "المعالج",
-          "value": "Core i7 جيل 7 HQ"
+          "value": "Core i7 HQ جيل 6"
         },
         {
           "label": "الرامات",
@@ -194,35 +198,33 @@
         },
         {
           "label": "كرت الشاشة",
-          "value": "Intel + NVIDIA — 6 جيجا"
+          "value": "NVIDIA — 6 جيجا DDR5"
         },
         {
           "label": "الشاشة",
-          "value": "17.3 بوصة"
+          "value": "17.3 بوصة LED"
         }
       ],
-      "notes": [
-        "موديل كرت الشاشة مش مؤكد، السعة بس هي المؤكدة.",
-        "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
-      ],
+      "notes": [],
       "uncertain": [],
       "images": [
-        "assets/img/dell-precision-7720-i7-7th.png"
+        "assets/img/dell-precision-7720-nvidia-6g.png"
       ],
       "image_kind": "illustrative"
     },
     {
-      "id": "dell-precision-7720-m1200",
+      "id": "dell-precision-7720-nvidia-4g",
       "form": "laptop",
-      "brand": "Dell",
-      "title": "Precision 7720 — Quadro M1200",
-      "condition": null,
+      "brand": "DELL",
+      "title": "PRECISION 7720",
+      "variant": "كرت NVIDIA 4 جيجا DDR5",
       "price": 17000,
       "added": "2026-12-14",
+      "condition": null,
       "specs": [
         {
           "label": "المعالج",
-          "value": "Core i7 جيل 6 HQ"
+          "value": "Core i7 HQ جيل 6"
         },
         {
           "label": "الرامات",
@@ -234,34 +236,33 @@
         },
         {
           "label": "كرت الشاشة",
-          "value": "NVIDIA Quadro M1200 — 4 جيجا DDR5"
+          "value": "NVIDIA — 4 جيجا DDR5"
         },
         {
           "label": "الشاشة",
-          "value": "17.3 بوصة"
+          "value": "17.3 بوصة LED"
         }
       ],
-      "notes": [
-        "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
-      ],
+      "notes": [],
       "uncertain": [],
       "images": [
-        "assets/img/dell-precision-7720-m1200.png"
+        "assets/img/dell-precision-7720-nvidia-4g.png"
       ],
       "image_kind": "illustrative"
     },
     {
-      "id": "dell-precision-i7-6th-amd",
+      "id": "dell-precision-7720-amd-2g",
       "form": "laptop",
-      "brand": "Dell",
-      "title": "Precision — Core i7 جيل 6 (AMD)",
-      "condition": null,
+      "brand": "DELL",
+      "title": "PRECISION 7720",
+      "variant": "كرت AMD 2 جيجا DDR5",
       "price": 15000,
       "added": "2026-12-14",
+      "condition": null,
       "specs": [
         {
           "label": "المعالج",
-          "value": "Core i7 جيل 6 HQ"
+          "value": "Core i7 HQ جيل 6"
         },
         {
           "label": "الرامات",
@@ -273,41 +274,35 @@
         },
         {
           "label": "كرت الشاشة",
-          "value": "Intel + AMD — 2 جيجا"
+          "value": "AMD — 2 جيجا DDR5"
         },
         {
           "label": "الشاشة",
-          "value": "17.3 بوصة"
+          "value": "17.3 بوصة LED"
         }
       ],
-      "notes": [
-        "الموديل بيتأكد عند الطلب.",
-        "موديل كرت الشاشة مش مؤكد، السعة بس هي المؤكدة.",
-        "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
-      ],
-      "uncertain": [
-        "model",
-        "gpu"
-      ],
+      "notes": [],
+      "uncertain": [],
       "images": [],
       "image_kind": null
     },
     {
       "id": "dell-precision-7730",
       "form": "laptop",
-      "brand": "Dell",
-      "title": "Precision 7730",
-      "condition": null,
+      "brand": "DELL",
+      "title": "PRECISION 7730",
+      "variant": null,
       "price": 26000,
       "added": "2026-12-14",
+      "condition": null,
       "specs": [
         {
           "label": "المعالج",
-          "value": "Core i7 جيل 8 HQ"
+          "value": "Core i7 H"
         },
         {
           "label": "الرامات",
-          "value": "16 جيجا"
+          "value": "16 جيجا DDR4"
         },
         {
           "label": "التخزين",
@@ -315,17 +310,14 @@
         },
         {
           "label": "كرت الشاشة",
-          "value": "NVIDIA — 8 جيجا"
+          "value": "NVIDIA — 8 جيجا DDR5"
         },
         {
           "label": "الشاشة",
-          "value": "17.3 بوصة"
+          "value": "17.3 بوصة LED"
         }
       ],
-      "notes": [
-        "موديل كرت الشاشة مش مؤكد، السعة بس هي المؤكدة.",
-        "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
-      ],
+      "notes": [],
       "uncertain": [],
       "images": [
         "assets/img/dell-precision-7730.png"
@@ -335,37 +327,35 @@
     {
       "id": "dell-precision-7740",
       "form": "laptop",
-      "brand": "Dell",
-      "title": "Precision 7740",
-      "condition": null,
+      "brand": "DELL",
+      "title": "PRECISION 7740",
+      "variant": null,
       "price": 30000,
       "added": "2026-12-14",
+      "condition": null,
       "specs": [
         {
           "label": "المعالج",
-          "value": "Core i7 جيل 9"
+          "value": "Core i7 H"
         },
         {
           "label": "الرامات",
-          "value": "16 جيجا"
+          "value": "16 جيجا DDR4"
         },
         {
           "label": "التخزين",
-          "value": "512 جيجا SSD"
+          "value": "512 جيجا M.2 SSD"
         },
         {
           "label": "كرت الشاشة",
-          "value": "NVIDIA RTX — 8 جيجا"
+          "value": "NVIDIA RTX — 8 جيجا DDR6"
         },
         {
           "label": "الشاشة",
-          "value": "17.3 بوصة"
+          "value": "17.3 بوصة LED"
         }
       ],
-      "notes": [
-        "موديل كرت الشاشة مش مؤكد، السعة بس هي المؤكدة.",
-        "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
-      ],
+      "notes": [],
       "uncertain": [],
       "images": [
         "assets/img/dell-precision-7740.png"
@@ -375,15 +365,16 @@
     {
       "id": "dell-precision-7760",
       "form": "laptop",
-      "brand": "Dell",
-      "title": "Precision 7760",
-      "condition": null,
+      "brand": "DELL",
+      "title": "PRECISION 7760",
+      "variant": null,
       "price": 43000,
       "added": "2026-12-14",
+      "condition": null,
       "specs": [
         {
           "label": "المعالج",
-          "value": "Core i9"
+          "value": "Core i9 H"
         },
         {
           "label": "الرامات",
@@ -395,21 +386,15 @@
         },
         {
           "label": "كرت الشاشة",
-          "value": "NVIDIA RTX"
+          "value": "NVIDIA RTX — 8 جيجا DDR6"
         },
         {
           "label": "الشاشة",
-          "value": "17.3 بوصة"
+          "value": "17.3 بوصة LED"
         }
       ],
-      "notes": [
-        "جيل المعالج وكرت الشاشة من كلام المورد ومش مؤكدين، بيتأكدوا قبل الشحن.",
-        "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
-      ],
-      "uncertain": [
-        "cpu",
-        "gpu"
-      ],
+      "notes": [],
+      "uncertain": [],
       "images": [
         "assets/img/dell-precision-7760.png"
       ],

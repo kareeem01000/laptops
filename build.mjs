@@ -44,7 +44,7 @@ const fullName = (m) => (m.title.includes(m.brand) ? m.title : `${m.brand} ${m.t
 const short = (s, n = 20) => (String(s).length > n ? String(s).slice(0, n - 1).trim() + "…" : String(s));
 const waHref = (m) =>
   `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
-    `أهلاً، عايز أعرف تفاصيل ${fullName(m)} — السعر ${money(m.price)} جنيه. لسه متاح؟`
+    `أهلاً، عايز أعرف تفاصيل ${fullName(m)}${m.variant ? " — " + m.variant : ""} — السعر ${money(m.price)} جنيه. لسه متاح؟`
   )}`;
 const waGeneral = `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
   "أهلاً، عايز أعرف الأجهزة المتاحة دلوقتي."
@@ -124,6 +124,7 @@ const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}
     <a class="card-head" href="${rel}${url(m)}">
       <span class="card-brand">${esc(m.brand)}</span>
       <h3 class="card-title">${esc(m.title)}</h3>
+      <span class="card-var">${esc(m.variant || "")}</span>
     </a>
     <ul class="card-chips">${cardChips(m).map((c) => `<li>${esc(short(c, 16))}</li>`).join("")}</ul>
     <div class="card-foot">
@@ -410,7 +411,7 @@ const detailPage = (m) => {
   const ld = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: fullName(m),
+    name: fullName(m) + (m.variant ? ` — ${m.variant}` : ""),
     brand: { "@type": "Brand", name: m.brand },
     description: m.specs.map((s) => `${s.label}: ${s.value}`).join(" · "),
     itemCondition: "https://schema.org/UsedCondition",
@@ -418,8 +419,8 @@ const detailPage = (m) => {
   };
 
   return `${head({
-    title: `${fullName(m)} — ${money(m.price)} ج.م | ${SITE.nameAr}`,
-    desc: `${fullName(m)}. ${m.specs.map((s) => `${s.label}: ${s.value}`).join("، ")}. السعر ${money(m.price)} جنيه، الدفع عند الاستلام.`,
+    title: `${fullName(m)}${m.variant ? " — " + m.variant : ""} — ${money(m.price)} ج.م | ${SITE.nameAr}`,
+    desc: `${fullName(m)}${m.variant ? " — " + m.variant : ""}. ${m.specs.map((s) => `${s.label}: ${s.value}`).join("، ")}. السعر ${money(m.price)} جنيه، الدفع عند الاستلام.`,
     rel: "../../",
     canonical: `https://kareeem01000.github.io/laptops/${url(m)}`,
     ogType: "product",
@@ -442,6 +443,7 @@ ${header("../../", m.form === "laptop" ? "لابتوبات" : "كمبيوتر م
       <aside class="pdp-panel">
         <p class="pdp-brand">${esc(m.brand)}</p>
         <h1>${esc(m.title)}</h1>
+        ${m.variant ? `<p class="pdp-var">${esc(m.variant)}</p>` : ""}
         <p class="pdp-cond">${esc(condLine(m))}</p>
         <div class="pdp-price">
           <span class="pdp-price-v">${money(m.price)}<i>ج.م</i></span>
@@ -651,7 +653,7 @@ const catalogue = {
     id: m.id,
     form: m.form,
     brand: m.brand,
-    title: m.title,
+    title: m.variant ? `${m.title} — ${m.variant}` : m.title,
     price: m.price,
     url: url(m),
     thumb: m.images && m.images.length ? m.images[0] : null,
