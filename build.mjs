@@ -357,7 +357,7 @@ const detailPage = (m) => {
       <div class="d-info">
         <p class="eyebrow">${esc(m.brand)}</p>
         <h1>${esc(fullName(m))}</h1>
-        ${m.condition ? `<div class="d-cond">${esc(m.condition)}</div>` : `<div class="d-cond" style="--ok:#C9A961">الحالة تُوصَف عند الطلب</div>`}
+        ${m.condition ? `<div class="d-cond">${esc(m.condition)}</div>` : `<div class="d-cond" style="--ok:#8A8780">الحالة تُوصَف عند الطلب</div>`}
 
         <div class="price-plate">
           <div class="p"><b>${money(m.price)}</b><span class="cur">جنيه</span></div>

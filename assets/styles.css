@@ -249,7 +249,7 @@ p{margin:0}
 }
 .card:hover .card-media img{transform:scale(1.035)}
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px}
-.ph svg{width:62%;max-width:200px;color:var(--gold);opacity:.5}
+.ph svg{width:70%;max-width:230px;color:var(--gold);opacity:.5}
 .ph .ph-lbl{font-size:10.5px;color:var(--fg-3);letter-spacing:.02em;text-align:center}
 .ph::before{
   content:"";position:absolute;inset:0;
@@ -409,3 +409,6 @@ p{margin:0}
 }
 
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* anchor jumps clear the sticky header */
+section[id]{scroll-margin-top:84px}
