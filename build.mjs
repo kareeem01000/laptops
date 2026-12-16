@@ -61,6 +61,11 @@ const I = {
   cash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>`,
   box: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7Z"/><path d="M3.5 7 12 11.4 20.5 7M12 11.4v9.8"/></svg>`,
   doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5H6Z"/><path d="M13.5 3.5V9H19"/><path d="M9 13h6M9 16.5h4"/></svg>`,
+  cart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5h2.2l2.3 10.2h10.1l2-7.1H6.1"/><circle cx="9.4" cy="19" r="1.5"/><circle cx="17.6" cy="19" r="1.5"/></svg>`,
+  laptop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="4.6" width="14.8" height="10.4" rx="1.6"/><path d="M2.6 18.8h18.8"/></svg>`,
+  desktop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4" width="18.4" height="11.4" rx="1.6"/><path d="M9 19.6h6M12 15.4v4.2"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.8h15"/><path d="M9.4 6.8V4.6h5.2v2.2"/><path d="M6.6 6.8 7.5 20h9l.9-13.2"/><path d="M10.4 10.4v6M13.6 10.4v6"/></svg>`,
+  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.6" y="8.6" width="11" height="11" rx="1.8"/><path d="M15.4 5.4H6.2a1.8 1.8 0 0 0-1.8 1.8v9.2"/></svg>`,
 };
 
 /* ---------------- media: real photo, a frame of the unit, or a plate ---------------- */
@@ -111,18 +116,21 @@ const cardChips = (m) => {
 /* ---------------- card ---------------- */
 const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}" data-price="${m.price}" data-form="${m.form}"
   data-q="${esc([m.brand, m.title, m.condition || "", m.form === "laptop" ? "لابتوب laptop" : "كمبيوتر مكتبي desktop", ...m.specs.map((s) => s.value)].join(" ").toLowerCase())}">
-  <a class="card-link" href="${rel}${url(m)}">
+  <a class="card-link" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">
     <div class="card-media">${mediaTile(m, { rel })}</div>
-    <div class="card-body">
+  </a>
+  <div class="card-body">
+    <a class="card-head" href="${rel}${url(m)}">
       <span class="card-brand">${esc(m.brand)}</span>
       <h3 class="card-title">${esc(m.title)}</h3>
-      <ul class="card-chips">${cardChips(m).map((c) => `<li>${esc(short(c, 16))}</li>`).join("")}</ul>
-      <div class="card-foot">
-        <span class="card-price">${money(m.price)}<i>ج.م</i></span>
-        <span class="card-go">التفاصيل</span>
-      </div>
+    </a>
+    <ul class="card-chips">${cardChips(m).map((c) => `<li>${esc(short(c, 16))}</li>`).join("")}</ul>
+    <div class="card-foot">
+      <span class="card-price">${money(m.price)}<i>ج.م</i></span>
+      <a class="card-go" href="${rel}${url(m)}">التفاصيل</a>
     </div>
-  </a>
+    <button class="card-add" type="button" data-add="${esc(m.id)}">${I.cart}<span>أضف للسلة</span></button>
+  </div>
 </article>`;
 
 /* ---------------- shared chrome ---------------- */
@@ -151,6 +159,7 @@ const header = (rel = "", active = "") => `<div class="util">
       <button type="submit" aria-label="بحث">${I.search}</button>
     </form>
     <a class="btn btn-wa btn-sm hdr-wa" href="${waGeneral}">${I.wa}<span>واتساب</span></a>
+    <a class="hdr-cart" href="${rel}cart/" data-cart-link aria-label="سلة المشتريات">${I.cart}<span class="cart-badge" data-cart-count hidden>0</span></a>
     <a class="hdr-tel" href="tel:${SITE.tel}" aria-label="اتصال ${SITE.phoneDisplay}">${I.phone}</a>
   </div>
 </header>
@@ -240,7 +249,7 @@ const footer = (rel = "") => `<footer class="ftr">
   </div>
 </footer>`;
 
-const head = ({ title, desc, rel = "", canonical, ogType = "website", bodyClass = "" }) => `<!doctype html>
+const head = ({ title, desc, rel = "", canonical, ogType = "website", bodyClass = "", base = "", noindex = false }) => `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -255,13 +264,14 @@ const head = ({ title, desc, rel = "", canonical, ogType = "website", bodyClass 
 <meta property="og:image" content="https://kareeem01000.github.io/laptops/assets/img/og.png">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
+${noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}assets/img/apple-touch-icon.png">
 <link rel="preload" href="${rel}assets/fonts/sans-arabic-00b30da7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}assets/fonts.css">
 <link rel="stylesheet" href="${rel}assets/styles.css">
 </head>
-<body class="${bodyClass}">
+<body class="${bodyClass}" data-base="${base}">
 <a class="skip" href="#main">تخطي إلى المحتوى</a>`;
 
 /* ---------------- home ---------------- */
@@ -277,7 +287,7 @@ const bands = [
   { id: "b1", label: "أقل من 10,000", test: (p) => p < 10000 },
   { id: "b2", label: "10 – 20 ألف", test: (p) => p >= 10000 && p < 20000 },
   { id: "b3", label: "20 – 30 ألف", test: (p) => p >= 20000 && p < 30000 },
-  { id: "b4", label: "أكثر من 30 ألف", test: (p) => p >= 30000 },
+  { id: "b4", label: "30 ألف وأكثر", test: (p) => p >= 30000 },
 ];
 
 const group = (title, note, list) => `<section class="group" data-group="${list[0]?.form || ""}">
@@ -289,8 +299,38 @@ const group = (title, note, list) => `<section class="group" data-group="${list[
   <div class="grid">${list.map((m) => card(m)).join("")}</div>
 </section>`;
 
+const bandCount = (b) => machines.filter((m) => b.test(m.price)).length;
+
+/* category band: built from the real catalogue, type + colour only, no fake photos */
+const categoryBand = () => `<section class="cats" aria-label="تصفح بسرعة">
+  <div class="wrap">
+    <div class="cats-grid">
+      <div class="cats-forms">
+        <a class="cat cat-form" href="#catalogue" data-cat-form="laptop">
+          <span class="cat-ic">${I.laptop}</span>
+          <span class="cat-txt"><b>لابتوبات</b><i>${arNum(laptops.length)} أجهزة</i></span>
+        </a>
+        <a class="cat cat-form" href="#catalogue" data-cat-form="desktop">
+          <span class="cat-ic">${I.desktop}</span>
+          <span class="cat-txt"><b>كمبيوتر مكتبي</b><i>${arNum(desktops.length)} أجهزة</i></span>
+        </a>
+      </div>
+      <div class="cats-bands">
+        ${bands
+          .map(
+            (b) => `<a class="cat cat-band" href="#catalogue" data-cat-band="${b.id}"><b>${b.label}</b><i>${arNum(
+              bandCount(b)
+            )} أجهزة</i></a>`
+          )
+          .join("")}
+      </div>
+    </div>
+  </div>
+</section>`;
+
 const homeBody = `${header()}
 <main id="main">
+  ${categoryBand()}
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
@@ -347,6 +387,8 @@ const homeBody = `${header()}
   ${contactBlock()}
 </main>
 ${footer()}
+<script src="assets/data.js"></script>
+<script src="assets/data.js"></script>
 <script src="assets/app.js" defer></script>
 </body>
 </html>`;
@@ -404,8 +446,9 @@ ${header("../../", m.form === "laptop" ? "لابتوبات" : "كمبيوتر م
           <span class="pdp-price-n">السعر نهائي · الدفع عند الاستلام</span>
         </div>
         <div class="pdp-cta">
-          <a class="btn btn-wa btn-block" href="${waHref(m)}">${I.wa} اسأل عنه على واتساب</a>
-          <a class="btn btn-ghost btn-block" href="tel:${SITE.tel}">${I.phone} اتصل بينا</a>
+          <button class="btn btn-primary btn-block" type="button" data-add="${esc(m.id)}">${I.cart} <span>أضف للسلة</span></button>
+          <a class="btn btn-ghost btn-block" href="${waHref(m)}">${I.wa} اسأل عنه على واتساب</a>
+          <a class="pdp-tel" href="tel:${SITE.tel}">${I.phone} أو اتصل بينا <span dir="ltr">${SITE.phoneDisplay}</span></a>
         </div>
         <ul class="pdp-trust">
           <li>${I.check}<span>بنأكد توفر الجهاز وسعره على واتساب قبل أي حاجة.</span></li>
@@ -446,14 +489,135 @@ ${header("../../", m.form === "laptop" ? "لابتوبات" : "كمبيوتر م
 </main>
 <div class="buybar">
   <span class="p">${money(m.price)}<i>ج.م</i></span>
-  <a class="btn btn-wa" href="${waHref(m)}">${I.wa} اسأل عنه</a>
+  <button class="btn btn-primary" type="button" data-add="${esc(m.id)}">${I.cart} <span>أضف للسلة</span></button>
 </div>
 ${footer("../../")}
+<script src="../../assets/data.js"></script>
 <script src="../../assets/app.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </body>
 </html>`;
 };
+
+/* ---------------- cart ---------------- */
+const cartPage = () => `${head({
+  title: `سلة المشتريات | ${SITE.nameAr}`,
+  desc: "راجع الأجهزة اللي في السلة، عدّل الكميات، وكمّل الطلب بالدفع عند الاستلام.",
+  rel: "../",
+  base: "../",
+  canonical: "https://kareeem01000.github.io/laptops/cart/",
+  noindex: true,
+  bodyClass: "page-cart",
+})}
+${header("../")}
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار">
+      <a href="../index.html">الرئيسية</a><span>/</span><span class="crumb-here">السلة</span>
+    </nav>
+    <div class="page-head">
+      <h1>سلة المشتريات</h1>
+      <p class="page-sub" id="cart-sub">بتتحمّل…</p>
+    </div>
+    <div class="cart-layout">
+      <div class="cart-main" id="cart-root" aria-live="polite"></div>
+      <aside class="cart-side" id="cart-side" hidden></aside>
+    </div>
+  </div>
+</main>
+${footer("../")}
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>`;
+
+/* ---------------- checkout ---------------- */
+const GOVS = [
+  "القاهرة", "الجيزة", "الإسكندرية", "القليوبية", "الشرقية", "الدقهلية", "البحيرة", "المنوفية",
+  "الغربية", "كفر الشيخ", "دمياط", "بورسعيد", "الإسماعيلية", "السويس", "شمال سيناء", "جنوب سيناء",
+  "الفيوم", "بني سويف", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر",
+  "الوادي الجديد", "مطروح",
+];
+
+const checkoutPage = () => `${head({
+  title: `إتمام الطلب | ${SITE.nameAr}`,
+  desc: "اكتب بياناتك وهنبعتلك الطلب على واتساب، والدفع عند الاستلام.",
+  rel: "../",
+  base: "../",
+  canonical: "https://kareeem01000.github.io/laptops/checkout/",
+  noindex: true,
+  bodyClass: "page-checkout",
+})}
+${header("../")}
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار">
+      <a href="../index.html">الرئيسية</a><span>/</span>
+      <a href="../cart/">السلة</a><span>/</span><span class="crumb-here">إتمام الطلب</span>
+    </nav>
+    <div class="page-head">
+      <h1>إتمام الطلب</h1>
+      <p class="page-sub">اكتب بياناتك، وهنبعتلك الطلب كامل على واتساب ونأكده معاك قبل الشحن.</p>
+    </div>
+
+    <div class="co-layout" id="co-layout">
+      <form class="co-form" id="co-form" novalidate>
+        <div class="field">
+          <label for="f-name">الاسم</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="اسمك بالكامل" required>
+          <p class="err" id="e-name" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">الموبايل</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
+          <p class="hint">رقم مصري، ١١ رقم، وبنكلمك عليه لتأكيد الطلب.</p>
+          <p class="err" id="e-phone" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-gov">المحافظة</label>
+          <select id="f-gov" name="gov" required>
+            <option value="">اختر المحافظة</option>
+            ${GOVS.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("\n            ")}
+          </select>
+          <p class="err" id="e-gov" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-addr">العنوان بالتفصيل</label>
+          <textarea id="f-addr" name="addr" rows="3" placeholder="الشارع، رقم العمارة، الدور، وأي علامة مميزة" required></textarea>
+          <p class="err" id="e-addr" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-notes">ملاحظات <span class="opt">اختياري</span></label>
+          <textarea id="f-notes" name="notes" rows="2" placeholder="أي حاجة تحب تقولها عن الطلب"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">${I.wa} أرسل الطلب على واتساب</button>
+        <p class="co-pay">الدفع عند الاستلام. مفيش دفع أونلاين على الموقع، وبنأكد الطلب والسعر والشحن على واتساب قبل الشحن.</p>
+      </form>
+
+      <aside class="co-side">
+        <div class="co-sum" id="co-summary"></div>
+        <div class="co-result" id="co-result" hidden>
+          <h2>الطلب جاهز</h2>
+          <p>فتحنا لك واتساب بالطلب كامل. لو مفتحش، دوس الزرار تحت، أو انسخ الطلب وابعته بنفسك.</p>
+          <a class="btn btn-primary btn-block" id="co-wa" href="${waGeneral}" target="_blank" rel="noopener">${I.wa} افتح واتساب بالطلب</a>
+          <div class="order-box">
+            <pre id="co-text" dir="rtl"></pre>
+            <button class="btn btn-ghost btn-block" id="co-copy" type="button">${I.copy} انسخ الطلب</button>
+          </div>
+        </div>
+        <div class="co-empty" id="co-empty" hidden>
+          <p>السلة فاضية، مفيش حاجة تتبعت.</p>
+          <a class="btn btn-ghost btn-block" href="../index.html#catalogue">شوف الأجهزة المتاحة</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+${footer("../")}
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>`;
 
 /* ---------------- write ---------------- */
 for (const d of ["laptop", "desktop"]) {
@@ -471,4 +635,27 @@ for (const m of machines) {
   writeFileSync(join(ROOT, m.form, m.id, "index.html"), detailPage(m));
 }
 
-console.log(`built: index.html + ${machines.length} detail pages (${machines.length} machines)`);
+mkdirSync(join(ROOT, "cart"), { recursive: true });
+writeFileSync(join(ROOT, "cart", "index.html"), cartPage());
+
+mkdirSync(join(ROOT, "checkout"), { recursive: true });
+writeFileSync(join(ROOT, "checkout", "index.html"), checkoutPage());
+
+/* the catalogue as data for the cart, the badge and the order text */
+const catalogue = {
+  site: { nameAr: SITE.nameAr, wa: SITE.wa, phone: SITE.phoneDisplay, tel: SITE.tel },
+  maxQty: 2,
+  machines: machines.map((m) => ({
+    id: m.id,
+    form: m.form,
+    brand: m.brand,
+    title: m.title,
+    price: m.price,
+    url: url(m),
+    thumb: m.images && m.images.length ? m.images[0] : null,
+    kind: m.images && m.images.length ? (m.image_kind === "actual" ? "actual" : "illustrative") : null,
+  })),
+};
+writeFileSync(join(ROOT, "assets", "data.js"), `/* generated by build.mjs — do not edit */\nwindow.LI = ${JSON.stringify(catalogue)};\n`);
+
+console.log(`built: index.html + ${machines.length} detail pages + cart + checkout (${machines.length} machines)`);

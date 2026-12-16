@@ -77,6 +77,17 @@ GitHub Pages هيعمل نشر لوحده في خلال دقيقة تقريبً�
 
 ---
 
+## السلة وإتمام الطلب
+
+- السلة صفحة لوحدها: `cart/`، والطلب بيتكتب في `checkout/`.
+- السلة محفوظة في المتصفح (localStorage) يعني بتفضل موجودة لو قفلت الصفحة ورجعت تاني.
+- كل موديل أقصى كمية ليه ٢، لأن الكميات محدودة. السلة بترفض الزيادة عن كده.
+- الشحن مش محسوب في السلة، لأن سعره بيتحدد حسب المحافظة. الإجمالي في السلة هو تمن الأجهزة بس، ومكتوب جنبه إن الشحن بيتحدد حسب المحافظة.
+- لما العميل يكمّل الطلب، الموقع بيجهّز نص الطلب كامل (كل جهاز وكميته وسعره والإجمالي وبيانات العميل) وبيبعته على واتساب رقم الموقع. النص بيظهر على الشاشة كمان مع زرار نسخ، عشان يشتغل لو واتساب عمل مشكلة.
+- مفيش دفع أونلاين على الموقع خالص: الدفع عند الاستلام، والطلب بيتأكد على واتساب.
+
+---
+
 ## أوامر مفيدة
 
 | الأمر | بيعمل إيه |
@@ -101,6 +112,8 @@ Static site, no build dependencies beyond Node 18+.
 - Generated HTML is disposable: never edit it by hand.
 - `assets/styles.css` and `assets/app.js` are hand-written; fonts are self-hosted in `assets/fonts/`.
 - Deploy: push to `main`; GitHub Pages serves the repo root.
+- `cart/index.html` and `checkout/index.html` are generated too; the cart lives in localStorage (`li_cart_v1`) and `assets/data.js` carries the catalogue to the client (also generated, never edit it).
+- Orders are handed to WhatsApp as pre-typed text; nothing is charged online.
 
 Hard rules enforced by design, keep them when editing:
 
