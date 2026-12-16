@@ -336,7 +336,7 @@
       side.innerHTML =
         '<div class="sum">' +
           '<h2>ملخص الطلب</h2>' +
-          '<div class="sum-row"><span>عدد الأجهزة</span><b>' + arNum(lines.length) + '</b></div>' +
+          '<div class="sum-row"><span>عدد القطع</span><b>' + arNum(cartCount(lines)) + '</b></div>' +
           '<div class="sum-row"><span>المجموع</span><b>' + egp(cartTotal(lines)) + '</b></div>' +
           '<div class="sum-row sum-soft"><span>الشحن</span><b>بيتحدد حسب المحافظة</b></div>' +
           '<div class="sum-total"><span>الإجمالي</span><b>' + egp(cartTotal(lines)) + '</b></div>' +
