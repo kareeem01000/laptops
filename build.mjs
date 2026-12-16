@@ -78,7 +78,7 @@ const mediaTile = (m, opts = {}) => {
   const rel = opts.rel || "";
   if (m.images && m.images.length) {
     return `<div class="tile${opts.big ? " tile-big" : ""}">
-        <img src="${rel}${esc(m.images[0])}" alt="${esc(opts.alt || fullName(m))}" loading="${opts.eager ? "eager" : "lazy"}" decoding="async">
+        <img src="${rel}${esc(m.images[0])}" alt="${esc(opts.alt || fullName(m))}" loading="eager" decoding="async">
       </div>
       <p class="media-note">${MEDIA_NOTE}</p>`;
   }
