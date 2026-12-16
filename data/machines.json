@@ -243,10 +243,8 @@
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
       "uncertain": [],
-      "images": [
-        "assets/img/dell-precision-7720-m1200.png"
-      ],
-      "image_kind": "illustrative"
+      "images": [],
+      "image_kind": null
     },
     {
       "id": "dell-precision-i7-6th-amd",
