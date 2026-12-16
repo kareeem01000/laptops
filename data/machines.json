@@ -32,7 +32,8 @@
       ],
       "images": [],
       "image_kind": null,
-      "variant": null
+      "variant": null,
+      "checked": "2026-12-16"
     },
     {
       "id": "hp-z6-g4",
@@ -68,7 +69,8 @@
         "assets/img/hp-z6-g4.png"
       ],
       "image_kind": "illustrative",
-      "variant": null
+      "variant": null,
+      "checked": "2026-12-16"
     },
     {
       "id": "fujitsu-celeron-6th",
@@ -101,7 +103,8 @@
       ],
       "images": [],
       "image_kind": null,
-      "variant": null
+      "variant": null,
+      "checked": "2026-12-16"
     },
     {
       "id": "lenovo-i3-7th-desktop",
@@ -134,7 +137,8 @@
       ],
       "images": [],
       "image_kind": null,
-      "variant": null
+      "variant": null,
+      "checked": "2026-12-16"
     },
     {
       "id": "hp-zbook-17-g3",
@@ -172,7 +176,8 @@
       "images": [
         "assets/img/hp-zbook-17-g3.png"
       ],
-      "image_kind": "illustrative"
+      "image_kind": "illustrative",
+      "checked": "2026-12-14"
     },
     {
       "id": "dell-precision-7720-nvidia-6g",
@@ -210,7 +215,8 @@
       "images": [
         "assets/img/dell-precision-7720-nvidia-6g.png"
       ],
-      "image_kind": "illustrative"
+      "image_kind": "illustrative",
+      "checked": "2026-12-14"
     },
     {
       "id": "dell-precision-7720-nvidia-4g",
@@ -248,7 +254,8 @@
       "images": [
         "assets/img/dell-precision-7720-nvidia-4g.png"
       ],
-      "image_kind": "illustrative"
+      "image_kind": "illustrative",
+      "checked": "2026-12-14"
     },
     {
       "id": "dell-precision-7720-amd-2g",
@@ -284,7 +291,8 @@
       "notes": [],
       "uncertain": [],
       "images": [],
-      "image_kind": null
+      "image_kind": null,
+      "checked": "2026-12-14"
     },
     {
       "id": "dell-precision-7730",
@@ -322,7 +330,8 @@
       "images": [
         "assets/img/dell-precision-7730.png"
       ],
-      "image_kind": "illustrative"
+      "image_kind": "illustrative",
+      "checked": "2026-12-14"
     },
     {
       "id": "dell-precision-7740",
@@ -360,7 +369,8 @@
       "images": [
         "assets/img/dell-precision-7740.png"
       ],
-      "image_kind": "illustrative"
+      "image_kind": "illustrative",
+      "checked": "2026-12-14"
     },
     {
       "id": "dell-precision-7760",
@@ -398,7 +408,8 @@
       "images": [
         "assets/img/dell-precision-7760.png"
       ],
-      "image_kind": "illustrative"
+      "image_kind": "illustrative",
+      "checked": "2026-12-14"
     }
   ]
 }

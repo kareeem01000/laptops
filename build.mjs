@@ -46,6 +46,10 @@ const fullName = (m) => (m.title.includes(m.brand) ? m.title : `${m.brand} ${m.t
 const short = (s, n = 20) => (String(s).length > n ? String(s).slice(0, n - 1).trim() + "…" : String(s));
 /* two units can carry the same model name; each is its own machine in stock */
 const sameTitle = (m) => machines.filter((x) => x.title === m.title && x.id !== m.id);
+/* availability is per machine, tied to the date we last saw it in a source */
+const availLabel = (m) => (m.checked ? `متوفر · آخر تحديث ${arDate(m.checked)}` : "اسأل عن التوفر");
+const availShort = (m) => (m.checked ? `متوفر · تحديث ${arDate(m.checked)}` : "اسأل عن التوفر");
+const availClass = (m) => (m.checked ? "is-in" : "is-ask");
 const waHref = (m) =>
   `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
     `أهلاً، عايز أعرف تفاصيل ${fullName(m)}${m.variant ? " — " + m.variant : ""} — السعر ${money(m.price)} جنيه. لسه متاح؟`
@@ -146,7 +150,7 @@ const cardChips = (m) => {
 const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}" data-price="${m.price}" data-form="${m.form}"
   data-q="${esc([m.brand, m.title, m.variant || "", m.condition || "", m.form === "laptop" ? "لابتوب laptop" : "كمبيوتر مكتبي desktop", ...m.specs.map((s) => s.value)].join(" ").toLowerCase())}">
   <a class="card-link" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">
-    <div class="card-media">${sameTitle(m).length ? `<span class="unit-badge">وحدة مستقلة</span>` : ""}${mediaTile(m, { rel })}</div>
+    <div class="card-media">${sameTitle(m).length ? `<span class="unit-badge">وحدة مستقلة</span>` : ""}<span class="avail-pill ${availClass(m)}">${availShort(m)}</span>${mediaTile(m, { rel })}</div>
   </a>
   <div class="card-body">
     <a class="card-head" href="${rel}${url(m)}">
@@ -314,7 +318,7 @@ const trustStrip = () => `<section class="strip" aria-label="مزايا">
     <div class="strip-item"><span class="strip-ic">${I.cash}</span><div><b>الدفع عند الاستلام</b><span>بتستلم وتدفع، مفيش تحويل قبل ما تشوف الجهاز.</span></div></div>
     <div class="strip-item"><span class="strip-ic">${I.truck}</span><div><b>شحن لكل المحافظات</b><span>الشحن بيتحدد حسب المحافظة وبنأكده على واتساب.</span></div></div>
     <div class="strip-item"><span class="strip-ic">${I.doc}</span><div><b>مواصفات مكتوبة بالكامل</b><span>كل تفصيلة في صفحة الجهاز، من غير مبالغة.</span></div></div>
-    <div class="strip-item"><span class="strip-ic">${I.box}</span><div><b>الكميات محدودة</b><span>من كل موديل قطعة أو اتنين، والسعر بيتأكد قبل الشحن.</span></div></div>
+    <div class="strip-item"><span class="strip-ic">${I.box}</span><div><b>التوفر بتاريخه</b><span>كل جهاز مكتوب جنبه تاريخ آخر تحديث، وبنأكد التوفر على واتساب.</span></div></div>
   </div>
 </section>`;
 
@@ -326,7 +330,7 @@ const reasons = () => `<section class="reasons">
     </div>
     <div class="reasons-grid">
       <div class="reason"><span>01</span><b>مواصفات مكتوبة بصراحة</b><p>المعالج والرامات والتخزين وكارت الشاشة، كلهم مكتوبين. لو حاجة مش مؤكدة بنقول عليها بدل ما نخمّنها.</p></div>
-      <div class="reason"><span>02</span><b>سعر نهائي وظاهر</b><p>السعر اللي في الصفحة هو اللي بتدفعه، والدفع عند الاستلام. مفيش مفاجآت وقت التسليم.</p></div>
+      <div class="reason"><span>02</span><b>السعر ظاهر ومكتوب</b><p>سعر الجهاز مكتوب في صفحته، والشحن بيتحدد حسب المحافظة وبنأكده معاك على واتساب قبل الشحن.</p></div>
       <div class="reason"><span>03</span><b>بتشوف الجهاز قبل ما تدفع</b><p>بتستلم، تشوف الجهاز بمواصفاته، وبعدها بتدفع. وأي استفسار بعد كده بتكلّمنا عليه.</p></div>
       <div class="reason"><span>04</span><b>مفيش وعود مش مضمونة</b><p>مفيش ضمان مكتوب على الأجهزة المستعملة، وبنقولها من الأول قبل ما تشتري.</p></div>
     </div>
@@ -384,7 +388,7 @@ const homePage = () => layout({
 
   <section class="sec">
     <div class="wrap">
-      ${secHead("أجهزة مختارة", `${arNum(machines.length)} جهاز متاح · آخر تحديث ${esc(arDate(data.updated))}`, { href: "products/index.html", label: "كل الأجهزة" })}
+      ${secHead("أجهزة مختارة", `${arNum(machines.length)} جهاز في الكتالوج · آخر تحديث ${esc(arDate(data.updated))}`, { href: "products/index.html", label: "كل الأجهزة" })}
       <div class="grid grid-4">${showcase.map((m) => card(m)).join("")}</div>
     </div>
   </section>
@@ -421,7 +425,7 @@ const homePage = () => layout({
         <a class="link-more" href="about/index.html">اعرف أكتر عننا ${I.arrow}</a>
       </div>
       <ul class="about-facts">
-        <li><b>${arNum(machines.length)}</b><span>جهاز متاح دلوقتي</span></li>
+        <li><b>${arNum(machines.length)}</b><span>جهاز في الكتالوج</span></li>
         <li><b>${arNum(new Set(machines.map((m) => m.brand)).size)}</b><span>ماركات: ${[...new Set(machines.map((m) => m.brand))].join(" · ")}</span></li>
         <li><b>${money(Math.min(...machines.map((m) => m.price)))}</b><span>أقل سعر في الكتالوج، بالجنيه</span></li>
       </ul>
@@ -436,13 +440,13 @@ const homePage = () => layout({
    ============================================================ */
 const productsPage = () => layout({
   title: `كل الأجهزة | ${SITE.nameAr}`,
-  desc: `كتالوج الأجهزة المستوردة المتاحة دلوقتي: ${arNum(machines.length)} جهاز بمواصفات كاملة وسعر ظاهر. لابتوبات وووركستيشن وكمبيوتر مكتبي.`,
+  desc: `كتالوج الأجهزة المستوردة: ${arNum(machines.length)} جهاز بمواصفات كاملة وسعر ظاهر. لابتوبات وووركستيشن وكمبيوتر مكتبي.`,
   canonical: `${ORIGIN}/products/`,
   rel: "../",
   base: "../",
   active: "products",
   searchAction: "",
-  body: `${pageHero("المنتجات", "كل الأجهزة", `${arNum(machines.length)} جهاز متاح · آخر تحديث ${esc(arDate(data.updated))} · الأسعار نهائية والدفع عند الاستلام`, "")}
+  body: `${pageHero("المنتجات", "كل الأجهزة", `${arNum(machines.length)} جهاز في الكتالوج · آخر تحديث ${esc(arDate(data.updated))} · الأسعار بالجنيه المصري، والشحن بيتحدد على واتساب`, "")}
   <section class="catalogue" id="catalogue">
     <div class="wrap">
       <div class="filters">
@@ -486,7 +490,7 @@ const aboutPage = () => layout({
       <div class="about-copy">
         <h2>نبيع أجهزة ووركستيشن ولابتوبات مستوردة</h2>
         <p>${esc(SITE.nameAr)} بيبيع ووركستيشن ولابتوبات وأجهزة مكتبية مستوردة مستعملة، ماركات ${brands.join(" و ")}. الأجهزة بتوصل من برّه، وبنعرضها بمواصفاتها زي ما هي — من غير ما نزوّد كلمة عشان تبيع.</p>
-        <p>كل جهاز ليه صفحة فيها المعالج والرامات والتخزين وكارت الشاشة والشاشة، والسعر النهائي ظاهر. لو موديل الجهاز أو كارت الشاشة مش متأكدين منه، بنكتب ده صريح في الصفحة وبنأكده قبل الشحن.</p>
+        <p>كل جهاز ليه صفحة فيها المعالج والرامات والتخزين وكارت الشاشة والشاشة، والسعر مكتوب. لو موديل الجهاز أو كارت الشاشة مش متأكدين منه، بنكتب ده صريح في الصفحة وبنأكده قبل الشحن.</p>
         <p>البيع بالدفع عند الاستلام وشحن لكل المحافظات. مفيش دفع أونلاين على الموقع، وبنأكد الطلب والسعر والشحن على واتساب قبل ما يتشحن.</p>
         <p><strong>مفيش ضمان مكتوب على الأجهزة المستعملة</strong>، وبنقولها من الأول بدل ما نوعد بحاجة مش مضمونة.</p>
       </div>
@@ -543,7 +547,6 @@ const servicesPage = () => layout({
         <article class="svc"><span class="svc-ic">${I.cash}</span><h3>الدفع عند الاستلام</h3><p>بتستلم الجهاز وتشوفه، وبعدها بتدفع. مفيش دفع أونلاين على الموقع ومفيش تحويل قبل الاستلام.</p></article>
         <article class="svc"><span class="svc-ic">${I.check}</span><h3>تأكيد الجهاز قبل الشحن</h3><p>بنأكد الموديل والمواصفات والسعر معاك على واتساب، وبنبعتلك صور الجهاز الفعلي قبل ما يتشحن.</p></article>
         <article class="svc"><span class="svc-ic">${I.wa}</span><h3>دعم على واتساب</h3><p>أي سؤال عن جهاز — المواصفات، الحالة، الشحن — بتكلمنا عليه على واتساب على ${SITE.phoneDisplay}.</p></article>
-        <article class="svc"><span class="svc-ic">${I.box}</span><h3>كميات محدودة</h3><p>الأجهزة مستوردة، ومن كل موديل قطعة أو اتنين. عشان كده الكمية في السلة محدودة باتنين للجهاز الواحد.</p></article>
         <article class="svc svc-warn"><span class="svc-ic">${I.doc}</span><h3>مفيش ضمان مكتوب</h3><p>الأجهزة مستعملة ومستوردة، ومفيش عليها ضمان مكتوب. بنقولها صريحة قبل الشراء عشان مفيش مفاجآت بعدين.</p></article>
       </div>
     </div>
@@ -557,7 +560,7 @@ const servicesPage = () => layout({
       </div>
       <ol class="steps">
         <li><span>1</span><b>اختار الجهاز</b><p>اتفرج على الأجهزة والمواصفات والسعر، وافتح صفحة الجهاز اللي عاجبك.</p></li>
-        <li><span>2</span><b>ضيفه للسلة</b><p>ضيف الجهاز للسلة، وعدّل الكمية لو عايز (بحد أقصى ٢ للجهاز الواحد).</p></li>
+        <li><span>2</span><b>ضيفه للسلة</b><p>ضيف الجهاز للسلة، وعدّل الكمية لو محتاج أكتر من واحد.</p></li>
         <li><span>3</span><b>اكتب بياناتك</b><p>الاسم والموبايل والمحافظة والعنوان في صفحة إتمام الطلب.</p></li>
         <li><span>4</span><b>الطلب يوصلك على واتساب</b><p>بنستلم طلبك على واتساب، بنأكد السعر والشحن، وبنشح والدفع عند الاستلام.</p></li>
       </ol>
@@ -626,7 +629,7 @@ const detailPage = (m) => {
   const notes = [...(m.notes || [])];
   if (m.images && m.images.length && m.image_kind === "illustrative")
     notes.unshift("الصورة توضيحية للطراز، مش صورة الجهاز نفسه — بنبعتلك صور الجهاز الفعلي على واتساب قبل الشحن.");
-  if (!notes.length) notes.push("السعر نهائي بالجنيه المصري، والدفع عند الاستلام.");
+  if (!notes.length) notes.push("السعر بالجنيه المصري، والشحن بيتحدد حسب المحافظة قبل الشحن.");
 
   const ld = {
     "@context": "https://schema.org",
@@ -657,13 +660,14 @@ const detailPage = (m) => {
         ${m.variant ? `<p class="pdp-var">${bidi(m.variant)}</p>` : ""}
         ${
           sameTitle(m).length
-            ? `<p class="pdp-unit">من ${arNum(sameTitle(m).length + 1)} وحدات متاحة بنفس الموديل، كل وحدة بمواصفاتها المكتوبة. عايز تقارن؟ ابعتلنا على واتساب وبنبعتلك المواصفات الكاملة للوحدة اللي تختارها.</p>`
+            ? `<p class="pdp-unit">من ${arNum(sameTitle(m).length + 1)} وحدات بنفس الموديل في الكتالوج، كل وحدة بمواصفاتها المكتوبة. عايز تقارن؟ ابعتلنا على واتساب وبنبعتلك المواصفات الكاملة للوحدة اللي تختارها.</p>`
             : ""
         }
         <p class="pdp-cond">${esc(condLine(m))}</p>
+        <p class="pdp-avail ${availClass(m)}">${availLabel(m)}</p>
         <div class="pdp-price">
           <span class="pdp-price-v">${money(m.price)}<i>ج.م</i></span>
-          <span class="pdp-price-n">السعر نهائي · الدفع عند الاستلام</span>
+          <span class="pdp-price-n">سعر الجهاز · الشحن يتحدد على واتساب</span>
         </div>
         <div class="pdp-cta">
           <button class="btn btn-primary btn-block" type="button" data-add="${esc(m.id)}">${I.cart} <span>أضف للسلة</span></button>
@@ -824,7 +828,7 @@ const checkoutPage = () => layout({
         </div>
         <div class="co-empty" id="co-empty" hidden>
           <p>السلة فاضية، مفيش حاجة تتبعت.</p>
-          <a class="btn btn-ghost btn-block" href="../products/index.html">شوف الأجهزة المتاحة</a>
+          <a class="btn btn-ghost btn-block" href="../products/index.html">ارجع للكتالوج</a>
         </div>
       </aside>
     </div>

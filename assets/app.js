@@ -140,7 +140,7 @@
     addToCart(id);
 
     if (atMax) {
-      toast("الكمية القصوى " + arNum(MAX) + " من الموديل ده، والكميات محدودة.", false);
+      toast("الكمية القصوى " + arNum(MAX) + " من الموديل ده في الطلب الواحد.", false);
     } else {
       toast("اتضاف للسلة: " + fullName(m));
     }
@@ -304,8 +304,8 @@
         '<div class="cart-empty">' +
           '<span class="ce-ic">' + SVG_CART + '</span>' +
           '<h2>السلة فاضية</h2>' +
-          '<p>لسه مضفتش أي جهاز. شوف الأجهزة المتاحة وابدأ من هناك.</p>' +
-          '<a class="btn btn-primary" href="' + b + 'index.html#catalogue">شوف الأجهزة المتاحة</a>' +
+          '<p>لسه مضفتش أي جهاز. شوف الكتالوج وابدأ من هناك.</p>' +
+          '<a class="btn btn-primary" href="' + b + 'index.html#catalogue">شوف الكتالوج</a>' +
         '</div>';
       if (sub) sub.hidden = true;
       if (side) { side.hidden = true; side.innerHTML = ""; }
@@ -345,11 +345,11 @@
         '<div class="sum">' +
           '<h2>ملخص الطلب</h2>' +
           '<div class="sum-row"><span>عدد القطع</span><b>' + arNum(cartCount(lines)) + '</b></div>' +
-          '<div class="sum-row"><span>المجموع</span><b>' + egp(cartTotal(lines)) + '</b></div>' +
+          '<div class="sum-row"><span>سعر الأجهزة</span><b>' + egp(cartTotal(lines)) + '</b></div>' +
           '<div class="sum-row sum-soft"><span>الشحن</span><b>بيتحدد حسب المحافظة</b></div>' +
-          '<div class="sum-total"><span>الإجمالي</span><b>' + egp(cartTotal(lines)) + '</b></div>' +
+          '<div class="sum-total"><span>إجمالي الأجهزة</span><b>' + egp(cartTotal(lines)) + '</b></div>' +
           '<a class="btn btn-primary btn-block" href="' + b + 'checkout/">إتمام الطلب</a>' +
-          '<p class="sum-foot">الدفع عند الاستلام. بنأكد الطلب والسعر والشحن على واتساب قبل الشحن.</p>' +
+          '<p class="sum-foot">الشحن مش داخل في المبلغ ده، وبيتحدد حسب المحافظة ويتأكد معاك على واتساب قبل الشحن.</p>' +
         '</div>';
     }
   }
@@ -418,7 +418,7 @@
             }).join("") +
           '</ul>' +
           '<div class="sum-row sum-soft"><span>الشحن</span><b>بيتحدد حسب المحافظة</b></div>' +
-          '<div class="sum-total"><span>الإجمالي</span><b>' + egp(cartTotal(lines)) + '</b></div>' +
+          '<div class="sum-total"><span>إجمالي الأجهزة</span><b>' + egp(cartTotal(lines)) + '</b></div>' +
           '<a class="sum-edit" href="' + b + 'cart/">تعديل السلة</a>';
       }
       return true;
@@ -460,11 +460,11 @@
       lines.forEach(function (l, i) {
         var m = byId[l.id];
         out.push((i + 1) + ") " + fullName(m));
-        out.push("الكمية: " + l.qty + " — السعر: " + money(m.price) + " ج.م — الإجمالي: " + money(m.price * l.qty) + " ج.م");
+        out.push("الكمية: " + l.qty + " — سعر الجهاز: " + money(m.price) + " ج.م — إجمالي البند: " + money(m.price * l.qty) + " ج.م");
         out.push("");
       });
-      out.push("الإجمالي: " + money(cartTotal(lines)) + " ج.م");
-      out.push("الشحن: بيتحدد حسب المحافظة");
+      out.push("إجمالي الأجهزة: " + money(cartTotal(lines)) + " ج.م (بدون الشحن)");
+      out.push("الشحن: بيتحدد حسب المحافظة وبيتأكد معاك على واتساب");
       out.push("الدفع: عند الاستلام");
       out.push("");
       out.push("الاسم: " + data.name);
