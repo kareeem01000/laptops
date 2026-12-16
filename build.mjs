@@ -258,7 +258,7 @@ const footer = (rel = "") => `<footer class="ftr">
       <span class="brand-txt"><b>${SITE.nameAr}</b><i>${SITE.nameLatin}</i></span>
       <p>${esc(SITE.description)}</p>
       <div class="ftr-social">
-        ${CO.facebook ? `<a href="${esc(CO.facebook)}" aria-label="فيسبوك">${I.fb}</a>` : ""}
+        ${CO.facebook ? `<a href="${esc(CO.facebook)}" aria-label="فيسبوك" target="_blank" rel="noopener noreferrer">${I.fb}</a>` : ""}
         ${CO.youtube ? `<a href="${esc(CO.youtube)}" aria-label="يوتيوب">${I.yt}</a>` : ""}
         <a href="${waGeneral}" aria-label="واتساب">${I.wa}</a>
       </div>
@@ -593,7 +593,7 @@ const contactPage = () => layout({
           <span>لو تحب تكلمنا مباشرة</span>
           <em dir="ltr">${SITE.phoneDisplay}</em>
         </a>
-        ${CO.facebook ? `<a class="ccard" href="${esc(CO.facebook)}"><span class="ccard-ic">${I.fb}</span><b>فيسبوك</b><span>صفحتنا على فيسبوك</span><em>افتح الصفحة</em></a>` : ""}
+        ${CO.facebook ? `<a class="ccard" href="${esc(CO.facebook)}" target="_blank" rel="noopener noreferrer"><span class="ccard-ic">${I.fb}</span><b>فيسبوك</b><span>تابعنا على فيسبوك</span><em>افتح فيسبوك</em></a>` : ""}
         ${CO.youtube ? `<a class="ccard" href="${esc(CO.youtube)}"><span class="ccard-ic">${I.yt}</span><b>يوتيوب</b><span>فيديوهات الأجهزة</span><em>افتح القناة</em></a>` : ""}
       </div>
 
