@@ -79,8 +79,8 @@ const mediaInner = (m, opts = {}) => {
 
 const badges = (m) => {
   const out = [];
-  if (m.images && m.images.length && m.image_kind === "illustrative")
-    out.push(`<span class="badge tl illus">صورة توضيحية للموديل</span>`);
+  // the "illustrative" disclosure lives in the caption strip under every image,
+  // so the media keeps only the form badge and never collides with it
   if (m.images && m.images.length && m.image_kind === "actual")
     out.push(`<span class="badge tl">صورة الجهاز</span>`);
   return out.join("");
