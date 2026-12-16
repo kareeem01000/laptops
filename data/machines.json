@@ -10,15 +10,26 @@
       "price": 6800,
       "added": "2026-12-16",
       "specs": [
-        { "label": "المعالج", "value": "Core i3 جيل 8" },
-        { "label": "الرامات", "value": "4 جيجا" },
-        { "label": "التخزين", "value": "128 جيجا NVMe SSD" }
+        {
+          "label": "المعالج",
+          "value": "Core i3 جيل 8"
+        },
+        {
+          "label": "الرامات",
+          "value": "4 جيجا"
+        },
+        {
+          "label": "التخزين",
+          "value": "128 جيجا NVMe SSD"
+        }
       ],
       "notes": [
         "الموديل مش مذكور عند المورد، بيتأكد قبل الشحن.",
         "حالة الجهاز من كلام المورد."
       ],
-      "uncertain": ["model"],
+      "uncertain": [
+        "model"
+      ],
       "images": [],
       "image_kind": null
     },
@@ -31,17 +42,31 @@
       "price": 36000,
       "added": "2026-12-16",
       "specs": [
-        { "label": "المعالج", "value": "Xeon Gold 6138" },
-        { "label": "الرامات", "value": "16 جيجا" },
-        { "label": "التخزين", "value": "480 جيجا SSD" },
-        { "label": "كرت الشاشة", "value": "NVIDIA GTX 1080 Ti — 11 جيجا" }
+        {
+          "label": "المعالج",
+          "value": "Xeon Gold 6138"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا"
+        },
+        {
+          "label": "التخزين",
+          "value": "480 جيجا SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA GTX 1080 Ti — 11 جيجا"
+        }
       ],
       "notes": [
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
       "uncertain": [],
-      "images": [],
-      "image_kind": null
+      "images": [
+        "assets/img/hp-z6-g4.png"
+      ],
+      "image_kind": "illustrative"
     },
     {
       "id": "fujitsu-celeron-6th",
@@ -52,15 +77,26 @@
       "price": 4900,
       "added": "2026-12-16",
       "specs": [
-        { "label": "المعالج", "value": "Celeron جيل 6 — السوكت بياخد لحد Core i7 جيل 6" },
-        { "label": "الرامات", "value": "4 جيجا DDR4" },
-        { "label": "التخزين", "value": "128 جيجا M.2 SSD" }
+        {
+          "label": "المعالج",
+          "value": "Celeron جيل 6 — السوكت بياخد لحد Core i7 جيل 6"
+        },
+        {
+          "label": "الرامات",
+          "value": "4 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "128 جيجا M.2 SSD"
+        }
       ],
       "notes": [
         "الموديل مش مذكور عند المورد، بيتأكد قبل الشحن.",
         "حالة الجهاز من كلام المورد."
       ],
-      "uncertain": ["model"],
+      "uncertain": [
+        "model"
+      ],
       "images": [],
       "image_kind": null
     },
@@ -73,15 +109,26 @@
       "price": 6000,
       "added": "2026-12-16",
       "specs": [
-        { "label": "المعالج", "value": "Core i3 جيل 7" },
-        { "label": "الرامات", "value": "4 جيجا DDR4" },
-        { "label": "التخزين", "value": "128 جيجا M.2 SSD" }
+        {
+          "label": "المعالج",
+          "value": "Core i3 جيل 7"
+        },
+        {
+          "label": "الرامات",
+          "value": "4 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "128 جيجا M.2 SSD"
+        }
       ],
       "notes": [
         "الموديل مش مذكور عند المورد، بيتأكد قبل الشحن.",
         "حالة الجهاز من كلام المورد."
       ],
-      "uncertain": ["model"],
+      "uncertain": [
+        "model"
+      ],
       "images": [],
       "image_kind": null
     },
@@ -94,11 +141,26 @@
       "price": 17000,
       "added": "2026-12-14",
       "specs": [
-        { "label": "المعالج", "value": "Core i7 جيل 6 HQ" },
-        { "label": "الرامات", "value": "16 جيجا DDR4" },
-        { "label": "التخزين", "value": "480 جيجا SSD" },
-        { "label": "كرت الشاشة", "value": "NVIDIA — 4 جيجا" },
-        { "label": "الشاشة", "value": "17.3 بوصة" }
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 6 HQ"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "480 جيجا SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA — 4 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة"
+        }
       ],
       "notes": [
         "حالة الجهاز من كلام المورد."
@@ -116,19 +178,36 @@
       "price": 19000,
       "added": "2026-12-14",
       "specs": [
-        { "label": "المعالج", "value": "Core i7 جيل 7 HQ" },
-        { "label": "الرامات", "value": "16 جيجا DDR4" },
-        { "label": "التخزين", "value": "480 جيجا SSD" },
-        { "label": "كرت الشاشة", "value": "Intel + NVIDIA — 6 جيجا" },
-        { "label": "الشاشة", "value": "17.3 بوصة" }
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 7 HQ"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "480 جيجا SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Intel + NVIDIA — 6 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة"
+        }
       ],
       "notes": [
         "موديل كرت الشاشة مش مؤكد، السعة بس هي المؤكدة.",
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
       "uncertain": [],
-      "images": [],
-      "image_kind": null
+      "images": [
+        "assets/img/dell-precision-7720-i7-7th.png"
+      ],
+      "image_kind": "illustrative"
     },
     {
       "id": "dell-precision-7720-m1200",
@@ -139,18 +218,35 @@
       "price": 17000,
       "added": "2026-12-14",
       "specs": [
-        { "label": "المعالج", "value": "Core i7 جيل 6 HQ" },
-        { "label": "الرامات", "value": "16 جيجا DDR4" },
-        { "label": "التخزين", "value": "480 جيجا SSD" },
-        { "label": "كرت الشاشة", "value": "NVIDIA Quadro M1200 — 4 جيجا DDR5" },
-        { "label": "الشاشة", "value": "17.3 بوصة" }
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 6 HQ"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "480 جيجا SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA Quadro M1200 — 4 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة"
+        }
       ],
       "notes": [
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
       "uncertain": [],
-      "images": [],
-      "image_kind": null
+      "images": [
+        "assets/img/dell-precision-7720-m1200.png"
+      ],
+      "image_kind": "illustrative"
     },
     {
       "id": "dell-precision-i7-6th-amd",
@@ -161,18 +257,36 @@
       "price": 15000,
       "added": "2026-12-14",
       "specs": [
-        { "label": "المعالج", "value": "Core i7 جيل 6 HQ" },
-        { "label": "الرامات", "value": "16 جيجا DDR4" },
-        { "label": "التخزين", "value": "480 جيجا SSD" },
-        { "label": "كرت الشاشة", "value": "Intel + AMD — 2 جيجا" },
-        { "label": "الشاشة", "value": "17.3 بوصة" }
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 6 HQ"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "480 جيجا SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Intel + AMD — 2 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة"
+        }
       ],
       "notes": [
         "الموديل بيتأكد عند الطلب.",
         "موديل كرت الشاشة مش مؤكد، السعة بس هي المؤكدة.",
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
-      "uncertain": ["model", "gpu"],
+      "uncertain": [
+        "model",
+        "gpu"
+      ],
       "images": [],
       "image_kind": null
     },
@@ -185,19 +299,36 @@
       "price": 26000,
       "added": "2026-12-14",
       "specs": [
-        { "label": "المعالج", "value": "Core i7 جيل 8 HQ" },
-        { "label": "الرامات", "value": "16 جيجا" },
-        { "label": "التخزين", "value": "512 جيجا M.2 SSD" },
-        { "label": "كرت الشاشة", "value": "NVIDIA — 8 جيجا" },
-        { "label": "الشاشة", "value": "17.3 بوصة" }
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 8 HQ"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA — 8 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة"
+        }
       ],
       "notes": [
         "موديل كرت الشاشة مش مؤكد، السعة بس هي المؤكدة.",
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
       "uncertain": [],
-      "images": [],
-      "image_kind": null
+      "images": [
+        "assets/img/dell-precision-7730.png"
+      ],
+      "image_kind": "illustrative"
     },
     {
       "id": "dell-precision-7740",
@@ -208,11 +339,26 @@
       "price": 30000,
       "added": "2026-12-14",
       "specs": [
-        { "label": "المعالج", "value": "Core i7 جيل 9" },
-        { "label": "الرامات", "value": "16 جيجا" },
-        { "label": "التخزين", "value": "512 جيجا SSD" },
-        { "label": "كرت الشاشة", "value": "NVIDIA RTX — 8 جيجا" },
-        { "label": "الشاشة", "value": "17.3 بوصة" }
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 9"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA RTX — 8 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة"
+        }
       ],
       "notes": [
         "موديل كرت الشاشة مش مؤكد، السعة بس هي المؤكدة.",
@@ -231,19 +377,39 @@
       "price": 43000,
       "added": "2026-12-14",
       "specs": [
-        { "label": "المعالج", "value": "Core i9" },
-        { "label": "الرامات", "value": "32 جيجا DDR4" },
-        { "label": "التخزين", "value": "512 جيجا M.2 SSD" },
-        { "label": "كرت الشاشة", "value": "NVIDIA RTX" },
-        { "label": "الشاشة", "value": "17.3 بوصة" }
+        {
+          "label": "المعالج",
+          "value": "Core i9"
+        },
+        {
+          "label": "الرامات",
+          "value": "32 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA RTX"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة"
+        }
       ],
       "notes": [
         "جيل المعالج وكرت الشاشة من كلام المورد ومش مؤكدين، بيتأكدوا قبل الشحن.",
         "حالة الجهاز مش موصوفة عند المورد، بنأكدها قبل الشحن."
       ],
-      "uncertain": ["cpu", "gpu"],
-      "images": [],
-      "image_kind": null
+      "uncertain": [
+        "cpu",
+        "gpu"
+      ],
+      "images": [
+        "assets/img/dell-precision-7760.png"
+      ],
+      "image_kind": "illustrative"
     }
   ]
 }

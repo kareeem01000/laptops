@@ -32,6 +32,8 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 const money = (n) => Number(n).toLocaleString("en-US");
+const AR_DIGITS = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const arNum = (n) => String(n).split("").map((c) => (/[0-9]/.test(c) ? AR_DIGITS[+c] : c)).join("");
 const AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const arDate = (iso) => {
   const [y, m, d] = String(iso).split("-").map(Number);
@@ -65,10 +67,12 @@ const phArt = (form) =>
     ? `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="88" y="14" width="64" height="118" rx="6"/><circle cx="120" cy="36" r="7"/><path d="M104 62h32M104 74h32M104 86h32"/><path d="M74 136h92"/></svg>`
     : `<svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="52" y="18" width="136" height="86" rx="6"/><rect x="60" y="26" width="120" height="70" rx="2" opacity=".4"/><path d="M32 108h176l-10 16H42z"/><path d="M104 116h32"/></svg>`;
 
+const MEDIA_NOTE = "الصور للطراز، والجهاز نفسه بيتأكد قبل الشحن.";
+
 const mediaInner = (m, opts = {}) => {
   if (m.images && m.images.length) {
     const alt = opts.alt || `${fullName(m)}`;
-    return `<img src="${opts.rel || ""}${esc(m.images[0])}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+    return `<img src="${opts.rel || ""}${esc(m.images[0])}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="media-note">${MEDIA_NOTE}</span>`;
   }
   return `<div class="ph">${phArt(m.form)}<span class="ph-lbl">صورة الجهاز تُضاف هنا</span></div>`;
 };
@@ -216,7 +220,7 @@ const bands = [
 const group = (title, note, list) => `<section class="group" data-group="${list[0]?.form || ""}">
   <div class="group-head">
     <h2>${title}</h2>
-    <span class="count" data-count>${String(list.length).padStart(2, "0")}</span>
+    <span class="count" data-count data-n="${list.length}">${arNum(list.length)}</span>
     <span class="note">${note}</span>
   </div>
   <div class="grid">${list.map((m) => card(m)).join("")}</div>
@@ -251,7 +255,7 @@ const homeBody = `<main>
         <div>
           <p class="eyebrow-ar">الكتالوج</p>
           <h2>الأجهزة المتاحة دلوقتي</h2>
-          <p class="sub">${machines.length} جهاز · آخر تحديث ${esc(arDate(data.updated))}</p>
+          <p class="sub">${arNum(machines.length)} جهاز · آخر تحديث ${esc(arDate(data.updated))}</p>
         </div>
         <span class="rule"></span>
       </div>

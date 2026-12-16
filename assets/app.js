@@ -88,7 +88,12 @@
       var shown = g.querySelectorAll(".card[data-price]:not([style*='display: none'])").length;
       g.style.display = shown ? "" : "none";
       var counter = g.querySelector("[data-count]");
-      if (counter) counter.textContent = String(shown).padStart(2, "0");
+      if (counter) {
+        var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+        counter.textContent = String(shown).split("").map(function (c) {
+          return /[0-9]/.test(c) ? AR[+c] : c;
+        }).join("");
+      }
     });
 
     if (emptyEl) emptyEl.classList.toggle("show", visible === 0);
