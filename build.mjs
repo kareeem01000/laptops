@@ -44,7 +44,7 @@ const url = (m) => `${m.form}/${m.id}/`;
 const fullName = (m) => (m.title.includes(m.brand) ? m.title : `${m.brand} ${m.title}`);
 const waHref = (m) =>
   `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
-    `أهلاً، عايز أعرف تفاصيل ${fullName(m)} — السعر ${arMoney(m.price)} جنيه. لسه متاح؟`
+    `أهلاً، عايز أعرف تفاصيل ${fullName(m)} — السعر ${money(m.price)} جنيه. لسه متاح؟`
   )}`;
 const waGeneral = `https://wa.me/${SITE.wa}?text=${encodeURIComponent(
   "أهلاً، عايز أعرف الأجهزة المتاحة دلوقتي."
@@ -128,7 +128,7 @@ const card = (m, rel = "") => {
       ${specs.map((s) => `<li><span class="k">${esc(s.label)}</span><span class="v">${esc(s.value)}</span></li>`).join("")}
     </ul>
     <div class="card-foot">
-      <div class="price"><b>${arMoney(m.price)}</b><span>ج.م</span></div>
+      <div class="price"><b>${money(m.price)}</b><span>ج.م</span></div>
       <a class="card-link" href="${rel}${url(m)}">التفاصيل ${I.arrow}</a>
     </div>
   </div>
@@ -228,10 +228,10 @@ const brands = [...new Set(machines.map((m) => m.brand))].sort();
 const brandCount = (b) => machines.filter((m) => m.brand === b).length;
 
 const bands = [
-  { id: "b1", label: "أقل من ١٠ ألف", test: (p) => p < 10000 },
-  { id: "b2", label: "١٠ – ٢٠ ألف", test: (p) => p >= 10000 && p < 20000 },
-  { id: "b3", label: "٢٠ – ٣٠ ألف", test: (p) => p >= 20000 && p < 30000 },
-  { id: "b4", label: "أكثر من ٣٠ ألف", test: (p) => p >= 30000 },
+  { id: "b1", label: "أقل من 10,000", test: (p) => p < 10000 },
+  { id: "b2", label: "10 – 20 ألف", test: (p) => p >= 10000 && p < 20000 },
+  { id: "b3", label: "20 – 30 ألف", test: (p) => p >= 20000 && p < 30000 },
+  { id: "b4", label: "أكثر من 30 ألف", test: (p) => p >= 30000 },
 ];
 
 const group = (title, note, list) => `<section class="group" data-group="${list[0]?.form || ""}">
@@ -381,7 +381,7 @@ const detailPage = (m) => {
         ${m.condition ? `<div class="d-cond">${esc(m.condition)}</div>` : `<div class="d-cond" style="--ok:#8A8780">الحالة تُوصَف عند الطلب</div>`}
 
         <div class="price-plate">
-          <div class="p"><b>${arMoney(m.price)}</b><span class="cur">جنيه</span></div>
+          <div class="p"><b>${money(m.price)}</b><span class="cur">جنيه</span></div>
           <div class="note">السعر نهائي<br>الدفع عند الاستلام</div>
         </div>
 
@@ -426,13 +426,13 @@ const detailPage = (m) => {
 </main>
 
 <div class="buybar">
-  <div class="p"><b>${arMoney(m.price)}</b><span>ج.م</span></div>
+  <div class="p"><b>${money(m.price)}</b><span>ج.م</span></div>
   <a class="btn btn-gold" href="${waHref(m)}">${I.wa} اسأل عنه</a>
 </div>`;
 
   return doc({
-    title: `${fullName(m)} — ${arMoney(m.price)} جنيه | ${SITE.nameAr}`,
-    desc: `${fullName(m)}: ${m.specs.map((s) => `${s.label} ${s.value}`).join("، ")}. السعر ${arMoney(m.price)} جنيه، الدفع عند الاستلام وشحن لكل المحافظات.`,
+    title: `${fullName(m)} — ${money(m.price)} جنيه | ${SITE.nameAr}`,
+    desc: `${fullName(m)}: ${m.specs.map((s) => `${s.label} ${s.value}`).join("، ")}. السعر ${money(m.price)} جنيه، الدفع عند الاستلام وشحن لكل المحافظات.`,
     rel: "../../",
     extra: `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
     body,
