@@ -307,9 +307,7 @@
     if (sub) sub.hidden = false;
     if (sub) {
       var n = cartCount(lines);
-      var pieces = n === 1 ? "قطعة واحدة" : n === 2 ? "قطعتين" : arNum(n) + " قطع";
-      sub.textContent = arNum(lines.length) + (lines.length === 1 ? " جهاز في السلة" : " أجهزة في السلة") +
-        " · " + pieces;
+      sub.textContent = n === 1 ? "قطعة واحدة في السلة" : n === 2 ? "قطعتين في السلة" : arNum(n) + " قطع في السلة";
     }
 
     root.innerHTML = lines.map(function (l) {
@@ -319,7 +317,7 @@
         '<div class="cline-main">' +
           '<span class="cline-brand">' + esc(m.brand) + '</span>' +
           '<a class="cline-title" href="' + b + esc(m.url) + '">' + esc(m.title) + '</a>' +
-          '<span class="cline-unit">' + egp(m.price) + ' للجهاز</span>' +
+          (l.qty > 1 ? '<span class="cline-unit">' + egp(m.price) + ' للجهاز</span>' : "") +
           '<div class="cline-acts">' +
             '<div class="qty" role="group" aria-label="كمية ' + esc(m.title) + '">' +
               '<button type="button" data-step="-1" aria-label="قلل الكمية"' + (l.qty <= 1 ? " disabled" : "") + '>−</button>' +

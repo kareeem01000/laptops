@@ -330,7 +330,6 @@ const categoryBand = () => `<section class="cats" aria-label="تصفح بسرع�
 
 const homeBody = `${header()}
 <main id="main">
-  ${categoryBand()}
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
@@ -345,6 +344,8 @@ const homeBody = `${header()}
       <div class="hero-media">${mediaTile(featured, { eager: true, big: true })}</div>
     </div>
   </section>
+
+  ${categoryBand()}
 
   ${trustStrip()}
 
