@@ -1,14 +1,13 @@
-/* ============================================================
-   Filters, search, reveal. No dependencies.
-   ============================================================ */
+/* Laptop Import — catalogue filter + search (home page only) */
 (function () {
   "use strict";
-  document.documentElement.classList.add("js");
 
-  var qInput = document.getElementById("q");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".card[data-price]"));
+  var q = document.getElementById("q");
+  var catalogue = document.getElementById("catalogue");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
   var groups = Array.prototype.slice.call(document.querySelectorAll(".group"));
-  var emptyEl = document.getElementById("empty");
+  var chipsets = Array.prototype.slice.call(document.querySelectorAll(".chipset"));
+  var empty = document.getElementById("empty");
 
   var bands = {
     b1: function (p) { return p < 10000; },
@@ -17,120 +16,90 @@
     b4: function (p) { return p >= 30000; }
   };
 
-  var state = { q: "", brand: "", band: "" };
+  var AR = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+  var arNum = function (n) {
+    return String(n).split("").map(function (c) {
+      return /[0-9]/.test(c) ? AR[+c] : c;
+    }).join("");
+  };
 
-  /* ---- read initial state from the URL so a filtered view is shareable ---- */
-  try {
-    var p = new URLSearchParams(location.search);
-    state.q = p.get("q") || "";
-    state.brand = p.get("brand") || "";
-    state.band = p.get("band") || "";
-  } catch (e) {}
+  var state = { brand: "", band: "", text: "" };
 
-  if (qInput) qInput.value = state.q;
-
-  /* ---- chips ---- */
-  function syncChips() {
-    Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"), function (set) {
-      var kind = set.getAttribute("data-filter");
-      Array.prototype.forEach.call(set.querySelectorAll(".chip"), function (c) {
-        var v = c.getAttribute("data-val") || "";
-        c.setAttribute("aria-pressed", String(v === state[kind]));
-      });
-    });
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll("[data-filter] .chip"), function (c) {
-    c.addEventListener("click", function () {
-      var kind = c.parentElement.getAttribute("data-filter");
-      state[kind] = c.getAttribute("data-val") || "";
-      apply();
-    });
-  });
-
-  if (qInput) {
-    var t;
-    qInput.addEventListener("input", function () {
-      clearTimeout(t);
-      t = setTimeout(function () {
-        state.q = qInput.value.trim().toLowerCase();
-        apply();
-      }, 110);
-    });
-  }
-
-  /* ---- filter ---- */
   function matches(card) {
     if (state.brand && card.getAttribute("data-brand") !== state.brand) return false;
-    if (state.band) {
-      var price = parseInt(card.getAttribute("data-price"), 10) || 0;
-      if (!bands[state.band](price)) return false;
-    }
-    if (state.q) {
-      var hay = card.getAttribute("data-q") || "";
-      var words = state.q.split(/\s+/).filter(Boolean);
-      for (var i = 0; i < words.length; i++) {
-        if (hay.indexOf(words[i]) === -1) return false;
-      }
-    }
+    if (state.band && !bands[state.band](Number(card.getAttribute("data-price")))) return false;
+    if (state.text && card.getAttribute("data-q").indexOf(state.text) === -1) return false;
     return true;
   }
 
   function apply() {
-    var visible = 0;
-    cards.forEach(function (c) {
-      var ok = matches(c);
-      c.style.display = ok ? "" : "none";
-      if (ok) visible++;
+    if (!catalogue) return;
+    var total = 0;
+
+    cards.forEach(function (card) {
+      var on = matches(card);
+      card.hidden = !on;
+      if (on) total++;
     });
 
-    groups.forEach(function (g) {
-      var shown = g.querySelectorAll(".card[data-price]:not([style*='display: none'])").length;
-      g.style.display = shown ? "" : "none";
-      var counter = g.querySelector("[data-count]");
-      if (counter) {
-        var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
-        counter.textContent = String(shown).split("").map(function (c) {
-          return /[0-9]/.test(c) ? AR[+c] : c;
-        }).join("");
-      }
+    groups.forEach(function (group) {
+      var shown = group.querySelectorAll(".card:not([hidden])").length;
+      var counter = group.querySelector("[data-count]");
+      if (counter) counter.textContent = arNum(shown);
+      group.hidden = shown === 0;
     });
 
-    if (emptyEl) emptyEl.classList.toggle("show", visible === 0);
-    syncChips();
-
-    try {
-      var p = new URLSearchParams();
-      if (state.q) p.set("q", state.q);
-      if (state.brand) p.set("brand", state.brand);
-      if (state.band) p.set("band", state.band);
-      var qs = p.toString();
-      history.replaceState(null, "", qs ? "?" + qs : location.pathname);
-    } catch (e) {}
+    if (empty) empty.hidden = total !== 0;
   }
 
-  /* ---- reveal on scroll ---- */
-  var rv = Array.prototype.slice.call(document.querySelectorAll(".rv"));
-  if ("IntersectionObserver" in window && rv.length) {
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            en.target.classList.add("in");
-            io.unobserve(en.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-    );
-    rv.forEach(function (el) { io.observe(el); });
-  } else {
-    rv.forEach(function (el) { el.classList.add("in"); });
-  }
-  // safety: never leave content hidden if the observer misbehaves
-  setTimeout(function () {
-    rv.forEach(function (el) { el.classList.add("in"); });
-  }, 1400);
+  chipsets.forEach(function (set) {
+    var key = set.getAttribute("data-filter");
+    set.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      Array.prototype.forEach.call(set.querySelectorAll(".chip"), function (c) {
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      state[key] = chip.getAttribute("data-val") || "";
+      apply();
+    });
+  });
 
-  if (cards.length) apply();
+  if (q) {
+    q.addEventListener("input", function () {
+      state.text = q.value.trim().toLowerCase();
+      apply();
+    });
+    // on the home page the search filters in place instead of reloading
+    var form = q.form;
+    if (form && catalogue) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.text = q.value.trim().toLowerCase();
+        apply();
+        var first = document.querySelector(".card:not([hidden])");
+        if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+  }
+
+  // ?q= from a search started on a product page
+  if (catalogue) {
+    var param = new URLSearchParams(location.search).get("q");
+    if (param && q) {
+      q.value = param;
+      state.text = param.trim().toLowerCase();
+    }
+    apply();
+  }
+
+  // a touch of state on the sticky header once the page moves
+  var hdr = document.getElementById("hdr");
+  if (hdr) {
+    var onScroll = function () {
+      hdr.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 })();
