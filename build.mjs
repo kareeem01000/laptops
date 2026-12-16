@@ -63,30 +63,16 @@ const I = {
   doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5H6Z"/><path d="M13.5 3.5V9H19"/><path d="M9 13h6M9 16.5h4"/></svg>`,
 };
 
-/* ---------------- media: real photo, or a printed spec plate ---------------- */
+/* ---------------- media: real photo, or a quiet plate that stands in for one ---------------- */
 const MEDIA_NOTE = "الصور للطراز، والجهاز نفسه بيتأكد قبل الشحن.";
 
-const plate = (m) => {
-  const hasDash = m.title.includes("—");
-  const screen = (m.specs.find((x) => x.label === "الشاشة") || {}).value;
-  const kicker = hasDash
-    ? m.title.split("—")[0].trim()
-    : screen || (m.form === "laptop" ? "لابتوب" : "كمبيوتر مكتبي");
-  const uncertainModel = (m.uncertain || []).includes("model");
-  const headline = uncertainModel ? m.specs[0].value.split("—")[0].trim() : m.title;
-  const rest = m.specs.filter((s) => s.value.split("—")[0].trim() !== headline).slice(0, 3);
-  return `<div class="plate">
-      <span class="plate-tag">مواصفات</span>
+const PLATE_ART = `<svg class="plate-art" viewBox="0 0 88 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="18" y="7.5" width="52" height="34" rx="2.6"/><path d="M18 41.5 11 51h66l-7-9.5"/></svg>`;
+
+const plate = (m) => `<div class="plate">
+      ${PLATE_ART}
       <span class="plate-brand">${esc(m.brand)}</span>
-      <div class="plate-mid">
-        <span class="plate-kick">${esc(kicker)}</span>
-        <b class="plate-name">${esc(headline)}</b>
-      </div>
-      <ul class="plate-specs">${rest
-        .map((s) => `<li><i>${esc(s.label)}</i><span>${esc(short(s.value.split("—")[0].trim(), 20))}</span></li>`)
-        .join("")}</ul>
+      <span class="plate-note">الصورة قريباً</span>
     </div>`;
-};
 
 const mediaTile = (m, opts = {}) => {
   const rel = opts.rel || "";
@@ -137,7 +123,6 @@ const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}
 
 /* ---------------- shared chrome ---------------- */
 const NAV = [
-  { href: "index.html#catalogue", label: "الأجهزة" },
   { href: "index.html#catalogue", label: "لابتوبات", form: "laptop" },
   { href: "index.html#catalogue", label: "كمبيوتر مكتبي", form: "desktop" },
   { href: "index.html#about", label: "عننا" },
@@ -305,7 +290,7 @@ const homeBody = `${header()}
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="eyebrow">أقوى جهاز في الكتالوج · ${esc(fullName(featured))}</p>
+        <p class="eyebrow"><span>أقوى جهاز في الكتالوج</span> <span class="eb-sep">·</span> <span class="eb-model">${esc(fullName(featured))}</span></p>
         <h1>ووركستيشن مستورد،<br>بمواصفات مكتوبة وسعر ظاهر.</h1>
         <p class="hero-sub">شوف المواصفات كاملة والسعر في صفحة الجهاز، وكلّمنا على واتساب لو عايز تعرف أكتر.</p>
         <div class="hero-cta">
