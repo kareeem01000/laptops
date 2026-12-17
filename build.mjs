@@ -146,59 +146,76 @@ const cardChips = (m) => {
   const disk = pick("التخزين").replace(/\s*(NVMe\s*)?(M\.2\s*)?SSD$/i, "").trim();
   const gpu = pick("كرت الشاشة").split("—").pop().trim();
   const out = [cpu, ram, disk].filter(Boolean);
-  /* machines sold under the same model name must show what separates them */
-  const shared = machines.filter((x) => x.title === m.title).length > 1;
-  if (shared && gpu) return out.concat(`كرت ${gpu}`).slice(0, 4);
+  /* the graphics card is already named on the variant line, so the chips stay at three */
   if (out.length < 3 && gpu) out.push(gpu);
   return out.slice(0, 3);
 };
 
 const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}" data-price="${m.price}" data-form="${m.form}"
   data-q="${esc([m.brand, m.title, m.variant || "", m.condition || "", m.form === "laptop" ? "لابتوب laptop" : "كمبيوتر مكتبي desktop", ...m.specs.map((s) => s.value)].join(" ").toLowerCase())}">
-  <a class="card-link" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">
-    <div class="card-media">${sameTitle(m).length ? `<span class="unit-badge">وحدة مستقلة</span>` : ""}<span class="avail-pill ${availClass(m)}"><span class="avail-full">${availShort(m)}</span><span class="avail-min">${availMini(m)}</span></span>${mediaTile(m, { rel })}</div>
-  </a>
+  <a class="card-media" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">${mediaTile(m, { rel })}</a>
   <div class="card-body">
     <a class="card-head" href="${rel}${url(m)}">
       <span class="card-brand">${esc(m.brand)}</span>
       <h3 class="card-title">${esc(m.title)}</h3>
       <span class="card-var">${esc(m.variant || "")}</span>
     </a>
-    <ul class="card-chips">${cardChips(m).map((c) => `<li>${esc(short(c, 16))}</li>`).join("")}</ul>
-    <div class="card-foot">
+    <ul class="card-chips">${cardChips(m).map((c) => `<li>${esc(short(c, 18))}</li>`).join("")}</ul>
+    <div class="card-buy">
       <span class="card-price">${money(m.price)}<i>ج.م</i></span>
-      <a class="card-go" href="${rel}${url(m)}">التفاصيل</a>
+      <button class="card-add" type="button" data-add="${esc(m.id)}">${I.cart}<span>أضف للسلة</span></button>
     </div>
-    <button class="card-add" type="button" data-add="${esc(m.id)}">${I.cart}<span>أضف للسلة</span></button>
+    <p class="card-meta">${availShort(m)}</p>
   </div>
 </article>`;
 
+/* the one machine the page wants the eye to land on */
+const spotlight = (m, rel = "") => `<section class="spot" id="spot">
+  <div class="wrap spot-in">
+    <div class="spot-body">
+      <p class="spot-tag">وصل حديثاً</p>
+      <span class="card-brand">${esc(m.brand)}</span>
+      <h2 class="spot-title">${esc(m.title)}</h2>
+      <p class="spot-var">${esc(m.variant || "")}</p>
+      <dl class="spot-specs">${m.specs.slice(0, 4).map((sp) => `<div><dt>${esc(sp.label)}</dt><dd>${bidi(sp.value)}</dd></div>`).join("")}</dl>
+      <p class="spot-price">${money(m.price)}<i>ج.م</i></p>
+      <div class="spot-cta">
+        <button class="btn btn-primary" type="button" data-add="${esc(m.id)}">${I.cart}<span>أضف للسلة</span></button>
+        <a class="btn btn-ghost" href="${rel}${url(m)}">كل التفاصيل</a>
+      </div>
+      <p class="spot-meta">${availLabel(m)}</p>
+    </div>
+    <a class="spot-media" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">${mediaTile(m, { rel, big: true, eager: true })}</a>
+  </div>
+</section>`;
+
 /* ---------------- ordering of the catalogue ---------------- */
 const byNewest = (a, b) => (b.added || "").localeCompare(a.added || "") || b.price - a.price;
-const sorted = machines.slice().sort(byNewest);
-const laptops = machines.filter((m) => m.form === "laptop").sort(byNewest);
-const desktops = machines.filter((m) => m.form === "desktop").sort(byNewest);
-const withImg = sorted.filter((m) => m.images && m.images.length);
-const featured = withImg.find((m) => m.form === "laptop") || withImg[0] || sorted[0];
-const showcase = machines
-  .filter((m) => m.images && m.images.length)
-  .slice()
-  .sort((a, b) => b.price - a.price)
-  .slice(0, 4);
+/* the shop only shows machines that have a photo: a plate in a shop reads as broken */
+const listed = machines.filter((m) => m.images && m.images.length).sort(byNewest);
+const sorted = listed;
+const laptops = listed.filter((m) => m.form === "laptop");
+const desktops = listed.filter((m) => m.form === "desktop");
+/* hierarchy rule: the newest machine that has a photo gets the spotlight row */
+const featured = listed[0] || machines[0];
+const rest = listed.filter((m) => m.id !== featured.id);
+const showcase = rest.slice(0, 2);
 const shortLabel = (m) => {
   const g = m.variant && m.variant.match(/(NVIDIA|AMD)\s+(\d+)/);
   return g ? `${m.title} · ${g[1]} ${g[2]}G` : m.title;
 };
 
-const brands = [...new Set(machines.map((m) => m.brand))].sort();
-const brandCount = (b) => machines.filter((m) => m.brand === b).length;
+const brands = [...new Set(listed.map((m) => m.brand))].sort();
+const brandCount = (b) => listed.filter((m) => m.brand === b).length;
 const bands = [
   { id: "b1", label: "أقل من 10 آلاف جنيه", test: (p) => p < 10000 },
   { id: "b2", label: "من 10 لـ 20 ألف جنيه", test: (p) => p >= 10000 && p < 20000 },
   { id: "b3", label: "من 20 لـ 30 ألف جنيه", test: (p) => p >= 20000 && p < 30000 },
   { id: "b4", label: "من 30 ألف جنيه وأكثر", test: (p) => p >= 30000 },
 ];
-const bandCount = (b) => machines.filter((m) => b.test(m.price)).length;
+const bandCount = (b) => listed.filter((m) => b.test(m.price)).length;
+/* a filter row with nothing behind it is dead weight */
+const bandsOn = bands.filter((b) => bandCount(b) > 0);
 /* Arabic count wording: one device, two devices, then the plural */
 const arCount = (n) => (n === 1 ? "جهاز واحد" : n === 2 ? "جهازين" : `${arNum(n)} أجهزة`);
 
@@ -394,8 +411,8 @@ const homePage = () => layout({
 
   <section class="sec">
     <div class="wrap">
-      ${secHead("أجهزة مختارة", `${arNum(machines.length)} جهاز في الكتالوج · آخر تحديث ${esc(arDate(data.updated))}`, { href: "products/index.html", label: "كل الأجهزة" })}
-      <div class="grid grid-4">${showcase.map((m) => card(m)).join("")}</div>
+      ${secHead("أجهزة مختارة", `${arNum(listed.length)} جهاز في الكتالوج · آخر تحديث ${esc(arDate(data.updated))}`, { href: "products/index.html", label: "كل الأجهزة" })}
+      <div class="grid">${showcase.map((m) => card(m)).join("")}</div>
     </div>
   </section>
 
@@ -413,7 +430,7 @@ const homePage = () => layout({
           </a>
         </div>
         <div class="cats-bands">
-          ${bands.map((b) => `<a class="cat cat-band" href="products/index.html?band=${b.id}"><b>${b.label}</b><i>${arCount(bandCount(b))}</i></a>`).join("")}
+          ${bandsOn.map((b) => `<a class="cat cat-band" href="products/index.html?band=${b.id}"><b>${b.label}</b><i>${arCount(bandCount(b))}</i></a>`).join("")}
         </div>
       </div>
     </div>
@@ -431,9 +448,9 @@ const homePage = () => layout({
         <a class="link-more" href="about/index.html">اعرف أكتر عننا ${I.arrow}</a>
       </div>
       <ul class="about-facts">
-        <li><b>${arNum(machines.length)}</b><span>جهاز في الكتالوج</span></li>
-        <li><b>${arNum(new Set(machines.map((m) => m.brand)).size)}</b><span>ماركات: ${[...new Set(machines.map((m) => m.brand))].join(" · ")}</span></li>
-        <li><b>${money(Math.min(...machines.map((m) => m.price)))}</b><span>أقل سعر في الكتالوج، بالجنيه</span></li>
+        <li><b>${arNum(listed.length)}</b><span>جهاز في الكتالوج</span></li>
+        <li><b>${arNum(new Set(listed.map((m) => m.brand)).size)}</b><span>ماركات: ${[...new Set(listed.map((m) => m.brand))].join(" · ")}</span></li>
+        <li><b>${money(Math.min(...listed.map((m) => m.price)))}</b><span>أقل سعر في الكتالوج، بالجنيه</span></li>
       </ul>
     </div>
   </section>
@@ -446,35 +463,38 @@ const homePage = () => layout({
    ============================================================ */
 const productsPage = () => layout({
   title: `كل الأجهزة | ${SITE.nameAr}`,
-  desc: `كتالوج الأجهزة المستوردة: ${arNum(machines.length)} جهاز بمواصفات كاملة وسعر ظاهر. لابتوبات وووركستيشن وكمبيوتر مكتبي.`,
+  desc: `كتالوج الأجهزة المستوردة: ${arNum(listed.length)} جهاز بمواصفات كاملة وسعر ظاهر. لابتوبات وووركستيشن.`,
   canonical: `${ORIGIN}/products/`,
   rel: "../",
   base: "../",
   active: "products",
   searchAction: "",
-  body: `${pageHero("المنتجات", "كل الأجهزة", `${arNum(machines.length)} جهاز في الكتالوج · آخر تحديث ${esc(arDate(data.updated))} · الأسعار بالجنيه المصري، والشحن بيتحدد على واتساب`, "")}
+  body: `${pageHero("المنتجات", "كل الأجهزة", `${arNum(listed.length)} جهاز في الكتالوج · آخر تحديث ${esc(arDate(data.updated))} · الأسعار بالجنيه المصري، والشحن بيتحدد على واتساب`, "")}
+  ${spotlight(featured, "../")}
   <section class="catalogue" id="catalogue">
-    <div class="wrap">
-      <div class="filters">
-        <div class="chipset" data-filter="form">
-          <span class="chipset-lbl">النوع</span>
+    <div class="wrap cat-layout">
+      <div class="rail">
+        <div class="rail-group chipset" data-filter="form">
+          <span class="rail-lbl">النوع</span>
           <button class="chip" data-val="" aria-pressed="true">الكل</button>
-          <button class="chip" data-val="laptop" aria-pressed="false">لابتوبات<i>${arNum(laptops.length)}</i></button>
-          <button class="chip" data-val="desktop" aria-pressed="false">كمبيوتر مكتبي<i>${arNum(desktops.length)}</i></button>
+          ${laptops.length ? `<button class="chip" data-val="laptop" aria-pressed="false">لابتوبات<i>${arNum(laptops.length)}</i></button>` : ""}
+          ${desktops.length ? `<button class="chip" data-val="desktop" aria-pressed="false">كمبيوتر مكتبي<i>${arNum(desktops.length)}</i></button>` : ""}
         </div>
-        <div class="chipset" data-filter="brand">
-          <span class="chipset-lbl">الماركة</span>
+        <div class="rail-group chipset" data-filter="brand">
+          <span class="rail-lbl">الماركة</span>
           <button class="chip" data-val="" aria-pressed="true">الكل</button>
           ${brands.map((b) => `<button class="chip" data-val="${esc(b)}" aria-pressed="false">${esc(b)}<i>${arNum(brandCount(b))}</i></button>`).join("")}
         </div>
-        <div class="chipset" data-filter="band">
-          <span class="chipset-lbl">السعر</span>
+        <div class="rail-group chipset" data-filter="band">
+          <span class="rail-lbl">السعر</span>
           <button class="chip" data-val="" aria-pressed="true">كل الأسعار</button>
-          ${bands.map((b) => `<button class="chip" data-val="${b.id}" aria-pressed="false">${b.label}</button>`).join("")}
+          ${bandsOn.map((b) => `<button class="chip" data-val="${b.id}" aria-pressed="false">${b.label}<i>${arNum(bandCount(b))}</i></button>`).join("")}
         </div>
       </div>
-      <div class="grid">${sorted.map((m) => card(m, "../")).join("")}</div>
-      <p class="empty" id="empty" hidden>مفيش جهاز مطابق للفلتر ده. جرّب كلمة تانية أو شيل الفلاتر.</p>
+      <div class="cat-main">
+        <div class="grid">${rest.map((m) => card(m, "../")).join("")}</div>
+        <p class="empty" id="empty" hidden>مفيش جهاز مطابق للفلتر ده. جرّب كلمة تانية أو شيل الفلاتر.</p>
+      </div>
     </div>
   </section>
   ${ctaBand("مش لاقي الموديل اللي بتدور عليه؟", "ابعتلنا اسم الموديل على واتساب وبنقولك لو متوفر أو لو جاي في الشحنة الجاية.")}`,
@@ -627,7 +647,7 @@ const contactPage = () => layout({
    PRODUCT PAGE
    ============================================================ */
 const detailPage = (m) => {
-  const others = machines
+  const others = listed
     .filter((x) => x.id !== m.id && x.form === m.form)
     .sort((a, b) => Math.abs(a.price - m.price) - Math.abs(b.price - m.price))
     .slice(0, 3);

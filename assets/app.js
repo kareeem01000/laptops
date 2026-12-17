@@ -204,6 +204,13 @@
     });
 
     if (empty) empty.hidden = total !== 0;
+
+    /* the spotlight is a "newest" showcase, not a filtered result: hide it while a filter is on */
+    var spot = document.getElementById("spot");
+    if (spot) {
+      var filtering = !!(state.form || state.brand || state.band || state.text);
+      spot.hidden = filtering;
+    }
   }
 
   function setFilter(key, val) {
