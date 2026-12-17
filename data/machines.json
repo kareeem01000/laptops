@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "machines": [
     {
       "id": "lenovo-tiny-i3-8th",
@@ -299,14 +299,14 @@
       "form": "laptop",
       "brand": "DELL",
       "title": "PRECISION 7730",
-      "variant": null,
-      "price": 26000,
+      "variant": "كرت Quadro P4200 8 جيجا DDR5",
+      "price": 26500,
       "added": "2026-12-14",
       "condition": null,
       "specs": [
         {
           "label": "المعالج",
-          "value": "Core i7 H"
+          "value": "Core i7 H جيل 8"
         },
         {
           "label": "الرامات",
@@ -318,7 +318,7 @@
         },
         {
           "label": "كرت الشاشة",
-          "value": "NVIDIA — 8 جيجا DDR5"
+          "value": "Quadro P4200 — 8 جيجا DDR5"
         },
         {
           "label": "الشاشة",
@@ -331,15 +331,15 @@
         "assets/img/dell-precision-7730.png"
       ],
       "image_kind": "illustrative",
-      "checked": "2026-12-14"
+      "checked": "2026-12-17"
     },
     {
       "id": "dell-precision-7740",
       "form": "laptop",
       "brand": "DELL",
       "title": "PRECISION 7740",
-      "variant": null,
-      "price": 30000,
+      "variant": "كرت Quadro RTX 4000 8 جيجا DDR6",
+      "price": 31000,
       "added": "2026-12-14",
       "condition": null,
       "specs": [
@@ -357,7 +357,7 @@
         },
         {
           "label": "كرت الشاشة",
-          "value": "NVIDIA RTX — 8 جيجا DDR6"
+          "value": "Quadro RTX 4000 — 8 جيجا DDR6"
         },
         {
           "label": "الشاشة",
@@ -370,7 +370,7 @@
         "assets/img/dell-precision-7740.png"
       ],
       "image_kind": "illustrative",
-      "checked": "2026-12-14"
+      "checked": "2026-12-17"
     },
     {
       "id": "dell-precision-7760",
@@ -410,6 +410,339 @@
       ],
       "image_kind": "illustrative",
       "checked": "2026-12-14"
+    },
+    {
+      "id": "dell-precision-7710-nvidia-4g",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7710",
+      "variant": "كرت NVIDIA 4 جيجا DDR5",
+      "price": 18000,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 HQ جيل 6"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA — 4 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-precision-7720-nvidia-8g",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7720",
+      "variant": "كرت NVIDIA 8 جيجا DDR5",
+      "price": 23000,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 HQ جيل 7"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA — 8 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-precision-7720-xeon-p5000",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7720",
+      "variant": "كرت Quadro P5000 16 جيجا DDR5",
+      "price": 25000,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "XEON جيل 7"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Quadro P5000 — 16 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-precision-7730-p3200",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7730",
+      "variant": "كرت Quadro P3200 6 جيجا DDR5",
+      "price": 24500,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 8"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Quadro P3200 — 6 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-precision-7730-xeon-p5200",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7730",
+      "variant": "كرت Quadro P5200 16 جيجا DDR5",
+      "price": 30000,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "XEON جيل 8"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Quadro P5200 — 16 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-precision-7740-wx3200",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7740",
+      "variant": "كرت Radeon Pro WX 3200 4 جيجا DDR5",
+      "price": 26000,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 9"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Radeon Pro WX 3200 — 4 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-precision-7740-rtx3000",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7740",
+      "variant": "كرت Quadro RTX 3000 6 جيجا DDR6",
+      "price": 29000,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 9"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Quadro RTX 3000 — 6 جيجا DDR6"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-precision-3571-t600",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 3571",
+      "variant": "كرت Quadro T600 4 جيجا DDR6",
+      "price": 38500,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 12"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR5"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Quadro T600 — 4 جيجا DDR6"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة LED"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-precision-5680-a1000",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 5680",
+      "variant": "كرت RTX A1000 6 جيجا DDR6",
+      "price": 59000,
+      "added": "2026-12-17",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 13"
+        },
+        {
+          "label": "الرامات",
+          "value": "32 جيجا DDR5"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "RTX A1000 — 6 جيجا DDR6"
+        },
+        {
+          "label": "الشاشة",
+          "value": "16 بوصة 4K touch"
+        }
+      ],
+      "notes": [],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null,
+      "checked": "2026-12-17"
     }
   ]
 }

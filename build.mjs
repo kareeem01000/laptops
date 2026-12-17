@@ -196,7 +196,7 @@ const bands = [
   { id: "b1", label: "أقل من 10 آلاف جنيه", test: (p) => p < 10000 },
   { id: "b2", label: "من 10 لـ 20 ألف جنيه", test: (p) => p >= 10000 && p < 20000 },
   { id: "b3", label: "من 20 لـ 30 ألف جنيه", test: (p) => p >= 20000 && p < 30000 },
-  { id: "b4", label: "أكثر من 30 ألف جنيه", test: (p) => p >= 30000 },
+  { id: "b4", label: "من 30 ألف جنيه وأكثر", test: (p) => p >= 30000 },
 ];
 const bandCount = (b) => machines.filter((m) => b.test(m.price)).length;
 /* Arabic count wording: one device, two devices, then the plural */
