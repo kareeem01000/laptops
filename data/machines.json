@@ -290,8 +290,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-7720-nvidia-6g.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-14"
     },
     {
@@ -331,7 +333,8 @@
         "assets/img/dell-precision-7730.png"
       ],
       "image_kind": "illustrative",
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "merge_note": "merged 17 Dec 2026: same machine as the 14 Dec listing at supplier 25,000 (NVIDIA 8G DDR5). Card now names the GPU (Quadro P4200 8G DDR5) and reads 25,500, so this row is re-dated and priced 26,500. If two separate units are ever confirmed, split back into two rows."
     },
     {
       "id": "dell-precision-7740",
@@ -370,7 +373,8 @@
         "assets/img/dell-precision-7740.png"
       ],
       "image_kind": "illustrative",
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "merge_note": "merged 17 Dec 2026: same machine as the 14 Dec listing at supplier 29,000 (NVIDIA RTX 8G DDR6). Card now names the GPU (Quadro RTX 4000 8G DDR6) and reads 30,000, so this row is re-dated and priced 31,000. If two separate units are ever confirmed, split back into two rows."
     },
     {
       "id": "dell-precision-7760",
@@ -444,8 +448,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-7710-nvidia-4g.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     },
     {
@@ -481,8 +487,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-7720-nvidia-6g.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     },
     {
@@ -518,8 +526,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-7720-nvidia-6g.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     },
     {
@@ -555,8 +565,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-7730.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     },
     {
@@ -592,8 +604,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-7730.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     },
     {
@@ -629,8 +643,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-7740.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     },
     {
@@ -666,8 +682,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-7740.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     },
     {
@@ -703,8 +721,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-3571-t600.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     },
     {
@@ -740,8 +760,10 @@
       ],
       "notes": [],
       "uncertain": [],
-      "images": [],
-      "image_kind": null,
+      "images": [
+        "assets/img/dell-precision-5680-a1000.png"
+      ],
+      "image_kind": "illustrative",
       "checked": "2026-12-17"
     }
   ]

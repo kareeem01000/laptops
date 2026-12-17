@@ -377,7 +377,7 @@ const homePage = () => layout({
   body: `<section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <p class="eyebrow"><span>أقوى جهاز في الكتالوج</span> <span class="eb-sep">·</span> <span class="eb-model">${esc(fullName(featured))}</span></p>
+        <p class="eyebrow"><span>أحدث جهاز في الكتالوج</span> <span class="eb-sep">·</span> <span class="eb-model">${esc(fullName(featured))}</span></p>
         <h1>ووركستيشن مستورد،<br>بمواصفات مكتوبة وسعر ظاهر.</h1>
         <p class="hero-sub">شوف المواصفات كاملة والسعر في صفحة الجهاز، وكلّمنا على واتساب لو عايز تعرف أكتر.</p>
         <div class="hero-cta">
