@@ -122,7 +122,7 @@ const mediaTile = (m, opts = {}) => {
     return `<div class="tile tile-photo${big} is-${kind}">
         <img src="${rel}${esc(m.images[0])}" alt="${esc(opts.alt || fullName(m))}" loading="eager">
       </div>
-      <p class="media-note">${kind === "actual" ? NOTE_ACTUAL : NOTE_ILLUS}</p>`;
+      ${opts.note === false ? "" : `<p class="media-note">${kind === "actual" ? NOTE_ACTUAL : NOTE_ILLUS}</p>`}`;
   }
   return `<div class="tile tile-plate${big}">${plate(m)}</div>
       <p class="media-note">${NOTE_PLATE}</p>`;
@@ -153,7 +153,7 @@ const cardChips = (m) => {
 
 const card = (m, rel = "") => `<article class="card" data-brand="${esc(m.brand)}" data-price="${m.price}" data-form="${m.form}"
   data-q="${esc([m.brand, m.title, m.variant || "", m.condition || "", m.form === "laptop" ? "لابتوب laptop" : "كمبيوتر مكتبي desktop", ...m.specs.map((s) => s.value)].join(" ").toLowerCase())}">
-  <a class="card-media" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">${mediaTile(m, { rel })}</a>
+  <a class="card-media" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">${mediaTile(m, { rel, note: false })}</a>
   <div class="card-body">
     <a class="card-head" href="${rel}${url(m)}">
       <span class="card-brand">${esc(m.brand)}</span>
@@ -176,7 +176,6 @@ const spotlight = (m, rel = "") => `<section class="spot" id="spot">
       <p class="spot-tag">وصل حديثاً</p>
       <span class="card-brand">${esc(m.brand)}</span>
       <h2 class="spot-title">${esc(m.title)}</h2>
-      <p class="spot-var">${esc(m.variant || "")}</p>
       <dl class="spot-specs">${m.specs.slice(0, 4).map((sp) => `<div><dt>${esc(sp.label)}</dt><dd>${bidi(sp.value)}</dd></div>`).join("")}</dl>
       <p class="spot-price">${money(m.price)}<i>ج.م</i></p>
       <div class="spot-cta">
@@ -246,7 +245,7 @@ const head = ({ title, desc, rel = "", canonical, ogType = "website", bodyClass 
 ${noindex ? '<meta name="robots" content="noindex,follow">' : ""}
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}assets/img/apple-touch-icon.png">
-<link rel="preload" href="${rel}assets/fonts/sans-arabic-00b30da7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${rel}assets/fonts/almarai-arabic-400-56057d4b.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}assets/fonts.css">
 <link rel="stylesheet" href="${rel}assets/styles.css">
 </head>
@@ -395,8 +394,8 @@ const homePage = () => layout({
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="eyebrow"><span>أحدث جهاز في الكتالوج</span> <span class="eb-sep">·</span> <span class="eb-model">${esc(fullName(featured))}</span></p>
-        <h1>ووركستيشن مستورد،<br>بمواصفات مكتوبة وسعر ظاهر.</h1>
-        <p class="hero-sub">شوف المواصفات كاملة والسعر في صفحة الجهاز، وكلّمنا على واتساب لو عايز تعرف أكتر.</p>
+        <h1>كل مواصفة مكتوبة، والسعر ظاهر قبل ما تكلّم حد.</h1>
+        <p class="hero-sub">كل جهاز في الكتالوج مواصفاته كاملة وسعره جنب اسمه، والتوفر والشحن بيتفقوا عليه على واتساب.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="${url(featured)}">شوف الجهاز ${I.arrow}</a>
           <a class="btn btn-ghost" href="products/index.html">كل الأجهزة</a>
@@ -413,6 +412,7 @@ const homePage = () => layout({
     <div class="wrap">
       ${secHead("أجهزة مختارة", `${arNum(listed.length)} جهاز في الكتالوج · آخر تحديث ${esc(arDate(data.updated))}`, { href: "products/index.html", label: "كل الأجهزة" })}
       <div class="grid">${showcase.map((m) => card(m)).join("")}</div>
+      <p class="grid-note">${NOTE_ILLUS}</p>
     </div>
   </section>
 
@@ -469,7 +469,7 @@ const productsPage = () => layout({
   base: "../",
   active: "products",
   searchAction: "",
-  body: `${pageHero("المنتجات", "كل الأجهزة", `${arNum(listed.length)} جهاز في الكتالوج · آخر تحديث ${esc(arDate(data.updated))} · الأسعار بالجنيه المصري، والشحن بيتحدد على واتساب`, "")}
+  body: `${pageHero("المنتجات", "كل الأجهزة", `${arNum(listed.length)} جهاز معروض · ${arNum(laptops.length)} لابتوب و${arNum(desktops.length)} كمبيوتر مكتبي · آخر تحديث ${esc(arDate(data.updated))} · الأسعار بالجنيه المصري، والشحن بيتحدد على واتساب`, "")}
   ${spotlight(featured, "../")}
   <section class="catalogue" id="catalogue">
     <div class="wrap cat-layout">
@@ -494,6 +494,7 @@ const productsPage = () => layout({
       <div class="cat-main">
         <div class="grid">${rest.map((m) => card(m, "../")).join("")}</div>
         <p class="empty" id="empty" hidden>مفيش جهاز مطابق للفلتر ده. جرّب كلمة تانية أو شيل الفلاتر.</p>
+        <p class="grid-note">${NOTE_ILLUS}</p>
       </div>
     </div>
   </section>
