@@ -190,13 +190,13 @@ const spotlight = (m, rel = "") => `<section class="spot" id="spot">
 
 /* ---------------- ordering of the catalogue ---------------- */
 const byNewest = (a, b) => (b.added || "").localeCompare(a.added || "") || b.price - a.price;
-/* the shop only shows machines that have a photo: a plate in a shop reads as broken */
-const listed = machines.filter((m) => m.images && m.images.length).sort(byNewest);
+/* every machine in stock is listed; one with no photo shows the plate instead of a picture */
+const listed = machines.slice().sort(byNewest);
 const sorted = listed;
 const laptops = listed.filter((m) => m.form === "laptop");
 const desktops = listed.filter((m) => m.form === "desktop");
 /* hierarchy rule: the newest machine that has a photo gets the spotlight row */
-const featured = listed[0] || machines[0];
+const featured = listed.find((m) => m.images && m.images.length) || listed[0] || machines[0];
 const rest = listed.filter((m) => m.id !== featured.id);
 const showcase = rest.slice(0, 2);
 const shortLabel = (m) => {
