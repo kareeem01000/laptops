@@ -184,7 +184,7 @@ const spotlight = (m, rel = "") => `<section class="spot" id="spot">
       </div>
       <p class="spot-meta">${availLabel(m)}</p>
     </div>
-    <a class="spot-media" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">${mediaTile(m, { rel, big: true, eager: true })}</a>
+    <a class="spot-media" href="${rel}${url(m)}" tabindex="-1" aria-hidden="true">${mediaTile(m, { rel, big: true, eager: true, note: false })}</a>
   </div>
 </section>`;
 
@@ -215,6 +215,14 @@ const bands = [
 const bandCount = (b) => listed.filter((m) => b.test(m.price)).length;
 /* a filter row with nothing behind it is dead weight */
 const bandsOn = bands.filter((b) => bandCount(b) > 0);
+/* the grid lists every machine, so each chip count equals the cards a filter shows */
+const gridMachines = listed;
+const gridLaptops = gridMachines.filter((m) => m.form === "laptop").length;
+const gridDesktops = gridMachines.filter((m) => m.form === "desktop").length;
+const gridBrands = [...new Set(gridMachines.map((m) => m.brand))].sort();
+const gridBrandCount = (b) => gridMachines.filter((m) => m.brand === b).length;
+const gridBandCount = (b) => gridMachines.filter((m) => b.test(m.price)).length;
+const gridBands = bands.filter((b) => gridBandCount(b) > 0);
 /* Arabic count wording: one device, two devices, then the plural */
 const arCount = (n) => (n === 1 ? "جهاز واحد" : n === 2 ? "جهازين" : `${arNum(n)} أجهزة`);
 
@@ -402,7 +410,7 @@ const homePage = () => layout({
         </div>
         <p class="hero-price"><b>${money(featured.price)}</b> ج.م · سعر الجهاز · الدفع عند الاستلام</p>
       </div>
-      <div class="hero-media">${mediaTile(featured, { eager: true, big: true })}</div>
+      <div class="hero-media">${mediaTile(featured, { eager: true, big: true, note: false })}</div>
     </div>
   </section>
 
@@ -477,22 +485,22 @@ const productsPage = () => layout({
         <div class="rail-group chipset" data-filter="form">
           <span class="rail-lbl">النوع</span>
           <button class="chip" data-val="" aria-pressed="true">الكل</button>
-          ${laptops.length ? `<button class="chip" data-val="laptop" aria-pressed="false">لابتوبات<i>${arNum(laptops.length)}</i></button>` : ""}
-          ${desktops.length ? `<button class="chip" data-val="desktop" aria-pressed="false">كمبيوتر مكتبي<i>${arNum(desktops.length)}</i></button>` : ""}
+          ${gridLaptops ? `<button class="chip" data-val="laptop" aria-pressed="false">لابتوبات<i>${arNum(gridLaptops)}</i></button>` : ""}
+          ${gridDesktops ? `<button class="chip" data-val="desktop" aria-pressed="false">كمبيوتر مكتبي<i>${arNum(gridDesktops)}</i></button>` : ""}
         </div>
         <div class="rail-group chipset" data-filter="brand">
           <span class="rail-lbl">الماركة</span>
           <button class="chip" data-val="" aria-pressed="true">الكل</button>
-          ${brands.map((b) => `<button class="chip" data-val="${esc(b)}" aria-pressed="false">${esc(b)}<i>${arNum(brandCount(b))}</i></button>`).join("")}
+          ${gridBrands.map((b) => `<button class="chip" data-val="${esc(b)}" aria-pressed="false">${esc(b)}<i>${arNum(gridBrandCount(b))}</i></button>`).join("")}
         </div>
         <div class="rail-group chipset" data-filter="band">
           <span class="rail-lbl">السعر</span>
           <button class="chip" data-val="" aria-pressed="true">كل الأسعار</button>
-          ${bandsOn.map((b) => `<button class="chip" data-val="${b.id}" aria-pressed="false">${b.label}<i>${arNum(bandCount(b))}</i></button>`).join("")}
+          ${gridBands.map((b) => `<button class="chip" data-val="${b.id}" aria-pressed="false">${b.label}<i>${arNum(gridBandCount(b))}</i></button>`).join("")}
         </div>
       </div>
       <div class="cat-main">
-        <div class="grid">${rest.map((m) => card(m, "../")).join("")}</div>
+        <div class="grid">${gridMachines.map((m) => card(m, "../")).join("")}</div>
         <p class="empty" id="empty" hidden>مفيش جهاز مطابق للفلتر ده. جرّب كلمة تانية أو شيل الفلاتر.</p>
         <p class="grid-note">${NOTE_ILLUS}</p>
       </div>
