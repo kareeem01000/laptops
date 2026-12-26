@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-26",
   "machines": [
     {
       "id": "lenovo-tiny-i3-8th",
@@ -765,6 +765,372 @@
       ],
       "image_kind": "illustrative",
       "checked": "2026-12-17"
+    },
+    {
+      "id": "dell-inspiron-7620",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "INSPIRON 7620",
+      "variant": null,
+      "price": 43000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 12"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR5"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA RTX 3050 — 4 جيجا DDR6"
+        },
+        {
+          "label": "الشاشة",
+          "value": "16.3 بوصة 3K"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات اللي اتعرض في فيديو 26 ديسمبر، والكلام متطابق مع الكارت."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "hp-zbook-power-g10",
+      "form": "laptop",
+      "brand": "HP",
+      "title": "ZBOOK POWER G10",
+      "variant": null,
+      "price": 46000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7-13700H"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR5"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA RTX A1000 — 6 جيجا"
+        }
+      ],
+      "notes": [
+        "المواصفات من الاستيكر المكتوب على الجهاز في الفيديو. التخزين والشاشة مش مكتوبين، عشان كده مش منشورين."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "lenovo-p15-10850h",
+      "form": "laptop",
+      "brand": "LENOVO",
+      "title": "P15 — Core i7 جيل 10",
+      "variant": null,
+      "price": 33000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7-10850H"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا NVMe SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA T2000 — 4 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة FHD"
+        }
+      ],
+      "notes": [
+        "المواصفات من كلام المورد والاستيكر على الجهاز."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-xps-9520",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "XPS 9520",
+      "variant": null,
+      "price": 54000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 12"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR5"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا NVMe SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA RTX 3050 Ti — 4 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة FHD"
+        }
+      ],
+      "notes": [
+        "المواصفات من كلام المورد والاستيكر على الجهاز."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-xps-9500",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "XPS 9500",
+      "variant": null,
+      "price": 31000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 10 H"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA GTX 1050 Ti — 4 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة FHD"
+        }
+      ],
+      "notes": [
+        "المواصفات من كلام المورد في فيديو 26 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-precision-7610",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7610",
+      "variant": null,
+      "price": 39000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": "كسر زيرو (وصف المورد)",
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7-11800H"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا NVMe SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA RTX 3060 — 6 جيجا"
+        }
+      ],
+      "notes": [
+        "المواصفات من كلام المورد في فيديو 26 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-inspiron-16-plus-7510",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "INSPIRON 16 PLUS",
+      "variant": null,
+      "price": 36000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7-11800H"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا NVMe SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA RTX 3050 — 4 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة 3K"
+        }
+      ],
+      "notes": [
+        "رقم الموديل اللي قاله مش متأكد منه، فمكتوب إن الموديل بيتأكد عند الطلب. باقي المواصفات من كلامه."
+      ],
+      "uncertain": [
+        "model"
+      ],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-inspiron-16-plus-7630",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "INSPIRON 16 PLUS — RTX 4060",
+      "variant": null,
+      "price": 53000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA RTX 4060"
+        }
+      ],
+      "notes": [
+        "المورد قال 7630 وقال كارت RTX 4060. باقي المواصفات ما اتقالتش، عشان كده مش منشورة."
+      ],
+      "uncertain": [
+        "model"
+      ],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "laptop-i7-8750h-gtx1060",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "لابتوب — Core i7 جيل 8 و كارت 6 جيجا",
+      "variant": null,
+      "price": 28000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7-8750H"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا NVMe SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA GTX 1060 — 6 جيجا"
+        }
+      ],
+      "notes": [
+        "الموديل مش متأكد منه، فمكتوب إنه بيتأكد عند الطلب. المواصفات من كلام المورد."
+      ],
+      "uncertain": [
+        "model"
+      ],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "laptop-i5-6th-gtx960",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "لابتوب — Core i5 جيل 6 و كارت 4 جيجا",
+      "variant": null,
+      "price": 16000,
+      "added": "2026-12-26",
+      "checked": "2026-12-26",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i5 جيل 6 HQ"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA GTX 960 — 4 جيجا"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة"
+        }
+      ],
+      "notes": [
+        "الموديل مش متأكد منه، فمكتوب إنه بيتأكد عند الطلب. المواصفات من كلام المورد."
+      ],
+      "uncertain": [
+        "model"
+      ],
+      "images": [],
+      "image_kind": null
     }
   ]
 }
