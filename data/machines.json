@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "machines": [
     {
       "id": "lenovo-tiny-i3-8th",
@@ -1166,6 +1166,318 @@
       ],
       "notes": [
         "المواصفات والسعر من كارت المواصفات اللي اتعرض في فيديو 26 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-precision-3540-intel",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 3540",
+      "variant": null,
+      "price": 16000,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i5 جيل 8"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Intel"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-precision-7740-intel",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7740",
+      "variant": null,
+      "price": 17500,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i5 H جيل 9"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Intel"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر. ده غير الـ 7740 التاني اللي بكارت RTX 4000."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-precision-7750-intel",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7750",
+      "variant": null,
+      "price": 19500,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i5 H جيل 10"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Intel"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة LED"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-inspiron-3793",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "INSPIRON 3793",
+      "variant": null,
+      "price": 21000,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 10"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA GeForce MX230 — 2 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "17.3 بوصة"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-precision-7530",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7530",
+      "variant": null,
+      "price": 24500,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 8"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA — 4 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة LED"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "dell-precision-7550",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 7550",
+      "variant": null,
+      "price": 30500,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 10"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA — 4 جيجا DDR6"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة LED"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر. الكارت بيقول 29500 وهو العرض."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "hp-zbook-firefly-15-g7",
+      "form": "laptop",
+      "brand": "HP",
+      "title": "ZBOOK 15 FIREFLY G7",
+      "variant": null,
+      "price": 26000,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 10"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA — 4 جيجا DDR5"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة LED"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
+    },
+    {
+      "id": "hp-zbook-14u-g6",
+      "form": "laptop",
+      "brand": "HP",
+      "title": "ZBOOK 14U G6",
+      "variant": null,
+      "price": 17500,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 جيل 8"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "Intel"
+        },
+        {
+          "label": "الشاشة",
+          "value": "14 بوصة LED"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر."
       ],
       "uncertain": [],
       "images": [],
