@@ -1482,6 +1482,45 @@
       "uncertain": [],
       "images": [],
       "image_kind": null
+    },
+    {
+      "id": "dell-precision-5550",
+      "form": "laptop",
+      "brand": "DELL",
+      "title": "PRECISION 5550",
+      "variant": null,
+      "price": 33000,
+      "added": "2026-12-28",
+      "checked": "2026-12-28",
+      "condition": null,
+      "specs": [
+        {
+          "label": "المعالج",
+          "value": "Core i7 H جيل 10"
+        },
+        {
+          "label": "الرامات",
+          "value": "16 جيجا DDR4"
+        },
+        {
+          "label": "التخزين",
+          "value": "512 جيجا M.2 SSD"
+        },
+        {
+          "label": "كرت الشاشة",
+          "value": "NVIDIA — 4 جيجا DDR6"
+        },
+        {
+          "label": "الشاشة",
+          "value": "15.6 بوصة LED"
+        }
+      ],
+      "notes": [
+        "المواصفات والسعر من كارت المواصفات في فيديو 28 ديسمبر."
+      ],
+      "uncertain": [],
+      "images": [],
+      "image_kind": null
     }
   ]
 }
